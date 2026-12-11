@@ -15,7 +15,7 @@ st.set_page_config(layout="wide", page_title="Реестр ГИСП · Умны�
 # ⚙️ ОСНОВНЫЕ НАСТРОЙКИ (МЕНЯЙ ЗДЕСЬ ПРИ СМЕНЕ ПОЧТЫ ИЛИ GOOGLE ДИСКА)
 # ==============================================================================
 CONTACT_EMAIL = "svch1073@yandex.ru"
-GDRIVE_FILE_ID = "1xwZTu_dHEvLN4RlFzGZu8HxNAOPUCKOz_ndnL"
+GDRIVE_FILE_ID = "1xwZTu_dHEvLN4RlFzGZu8HxNAOPUCKOz"
 LOCAL_FILE = "gisp_data.csv.gz"
 
 # ==============================================================================
