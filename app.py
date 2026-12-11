@@ -45,88 +45,108 @@ LEGAL_FORMS = {
 }
 
 # ==============================================================================
-# 🎨 СОВРЕМЕННЫЙ СПОКОЙНЫЙ ДИЗАЙН: РАССЕЯННЫЙ ФОН + МАТОВОЕ СТЕКЛО
+# 🎨 СОВРЕМЕННЫЙ СПОКОЙНЫЙ ДИЗАЙН: ПОДСВЕТКА ГЛАВНОГО БЛОКА + ПРОЗРАЧНОЕ СТЕКЛО
 # ==============================================================================
 st.markdown(
     """
     <style>
-    /* Спокойный рассеянный меш-градиент на весь экран (вдохновлено референсом) */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    /* Спокойный фон с мягким световым ореолом (подсветкой) за главным блоком поиска */
     .stApp {
-        background-color: #F4F7FB;
+        background-color: #EEF3FA;
         background-image:
-            radial-gradient(at 8% 12%, rgba(186, 222, 255, 0.52) 0px, transparent 54%),
-            radial-gradient(at 88% 8%, rgba(212, 222, 254, 0.48) 0px, transparent 50%),
-            radial-gradient(at 85% 88%, rgba(202, 238, 232, 0.38) 0px, transparent 55%),
-            radial-gradient(at 14% 84%, rgba(222, 234, 252, 0.48) 0px, transparent 52%);
+            /* Основная мягкая подсветка прямо за панелью поиска */
+            radial-gradient(ellipse 64% 38% at 50% 36%, rgba(147, 197, 253, 0.56) 0%, rgba(191, 219, 254, 0.30) 46%, transparent 78%),
+            radial-gradient(ellipse 46% 28% at 62% 33%, rgba(196, 181, 253, 0.28) 0%, transparent 70%),
+            /* Мягкие фоновые переливы по краям */
+            radial-gradient(at 10% 10%, rgba(210, 228, 252, 0.55) 0px, transparent 50%),
+            radial-gradient(at 90% 88%, rgba(204, 238, 232, 0.34) 0px, transparent 55%);
         background-attachment: fixed;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
-    /* Прозрачная верхняя панель Streamlit, чтобы фон тянулся до самого верха */
+    .stApp input, .stApp button {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    }
+
     header[data-testid="stHeader"] {
         background-color: transparent !important;
     }
 
-    /* Отступ сверху увеличен, чтобы заголовок и иконка 🔍 не обрезались */
     .block-container {
         padding-top: 2.6rem !important;
         padding-bottom: 2.8rem !important;
-        max-width: 1420px;
+        max-width: 1400px;
     }
 
+    /* Гармоничный, легкий заголовок без тяжелых иконок */
     .gisp-title {
-        font-size: 1.9rem;
-        font-weight: 700;
-        color: #0F172A;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 1.65rem;
+        font-weight: 600;
+        color: #1E293B;
         margin: 0;
         padding: 4px 0;
         line-height: 1.25;
-        letter-spacing: -0.025em;
+        letter-spacing: -0.02em;
+    }
+    .gisp-title-sub {
+        font-weight: 400;
+        color: #64748B;
     }
 
-    /* Статусные бейджи в стиле матового стекла */
+    /* Второстепенные элементы: более легкие и полупрозрачные */
     .gisp-status-bar {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
         align-items: center;
         margin-top: 10px;
-        margin-bottom: 16px;
+        margin-bottom: 18px;
     }
     .gisp-pill {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 5px 13px;
+        gap: 7px;
+        padding: 5px 14px;
         border-radius: 999px;
         font-size: 0.82rem;
         font-weight: 500;
-        background: rgba(255, 255, 255, 0.68);
+        background: rgba(255, 255, 255, 0.42);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.92);
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
         color: #334155;
     }
     .gisp-pill-green {
-        background: rgba(236, 253, 245, 0.78);
-        border-color: rgba(167, 243, 208, 0.9);
+        background: rgba(236, 253, 245, 0.56);
+        border-color: rgba(167, 243, 208, 0.75);
         color: #065F46;
     }
+    .status-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: #10B981;
+    }
 
-    /* Верхние кнопки навигации и кнопка скачивания Excel (матовые пилюли) */
+    /* Верхние кнопки навигации и кнопка выгрузки Excel — полупрозрачное стекло */
     div[data-testid="stLinkButton"] a,
     div[data-testid="stPopover"] button,
     div[data-testid="stButton"] button,
     div[data-testid="stDownloadButton"] button {
         border-radius: 999px !important;
-        background: rgba(255, 255, 255, 0.70) !important;
-        backdrop-filter: blur(12px) !important;
-        -webkit-backdrop-filter: blur(12px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.95) !important;
-        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04) !important;
+        background: rgba(255, 255, 255, 0.46) !important;
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.78) !important;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
         color: #1E293B !important;
         font-weight: 500 !important;
+        font-size: 0.9rem !important;
         transition: all 0.2s ease !important;
     }
     div[data-testid="stLinkButton"] a p,
@@ -134,54 +154,64 @@ st.markdown(
     div[data-testid="stButton"] button p,
     div[data-testid="stDownloadButton"] button p {
         color: #1E293B !important;
+        font-weight: 500 !important;
     }
     div[data-testid="stLinkButton"] a:hover,
     div[data-testid="stPopover"] button:hover,
     div[data-testid="stButton"] button:hover,
     div[data-testid="stDownloadButton"] button:hover {
-        background: rgba(255, 255, 255, 0.96) !important;
+        background: rgba(255, 255, 255, 0.88) !important;
         transform: translateY(-1px);
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06) !important;
         border-color: #FFFFFF !important;
     }
 
-    /* Главная панель формы поиска (большая стеклянная карточка) */
+    /* ГЛАВНЫЙ БЛОК С ПОИСКОМ: светлый, фокусный, с мягким ореолом подсветки */
     div[data-testid="stForm"] {
-        background: rgba(255, 255, 255, 0.72) !important;
-        backdrop-filter: blur(20px) !important;
-        -webkit-backdrop-filter: blur(20px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.95) !important;
-        border-radius: 24px !important;
-        padding: 1.45rem 1.6rem !important;
-        box-shadow: 0 14px 40px rgba(15, 23, 42, 0.05) !important;
+        background: rgba(255, 255, 255, 0.84) !important;
+        backdrop-filter: blur(24px) !important;
+        -webkit-backdrop-filter: blur(24px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.98) !important;
+        border-radius: 26px !important;
+        padding: 1.65rem 1.85rem !important;
+        box-shadow:
+            0 18px 48px -8px rgba(59, 110, 175, 0.16),
+            0 0 64px 10px rgba(147, 197, 253, 0.36),
+            inset 0 1px 0 rgba(255, 255, 255, 1) !important;
     }
 
-    /* Заголовки полей ввода */
+    /* Увеличенные, четкие подписи полей без смайликов */
     div[data-testid="stTextInput"] label p {
-        font-size: 0.86rem !important;
-        font-weight: 600 !important;
+        font-size: 0.96rem !important;
+        font-weight: 500 !important;
         color: #334155 !important;
+        margin-bottom: 4px !important;
     }
 
-    /* Воздушные скругленные поля ввода (как строка поиска на референсе) */
+    /* Чистые белые капсулы полей ввода с увеличенным шрифтом */
     div[data-baseweb="input"] {
-        background-color: rgba(255, 255, 255, 0.92) !important;
-        border: 1px solid rgba(203, 213, 225, 0.75) !important;
+        background-color: #FFFFFF !important;
+        border: 1px solid rgba(148, 163, 184, 0.36) !important;
         border-radius: 16px !important;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02) !important;
+        min-height: 45px !important;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02), inset 0 1px 2px rgba(15, 23, 42, 0.02) !important;
         transition: all 0.2s ease !important;
         overflow: hidden;
     }
-    div[data-baseweb="base-input"] {
+    div[data-baseweb="base-input"],
+    div[data-baseweb="input"] > div {
         background-color: transparent !important;
         border: none !important;
     }
     div[data-baseweb="input"] input {
+        background-color: transparent !important;
         color: #0F172A !important;
-        font-size: 0.92rem !important;
+        font-size: 0.98rem !important;
+        font-weight: 400 !important;
     }
     div[data-baseweb="input"] input::placeholder {
         color: #94A3B8 !important;
+        font-size: 0.92rem !important;
     }
     div[data-baseweb="input"]:focus-within {
         background-color: #FFFFFF !important;
@@ -189,65 +219,67 @@ st.markdown(
         box-shadow: 0 0 0 3px rgba(74, 120, 168, 0.16) !important;
     }
 
-    /* Спокойная, стильная кнопка "Найти" (вместо яркого красного цвета) */
+    /* Главная кнопка "Найти" */
     div[data-testid="stFormSubmitButton"] button,
     button[kind="primaryFormSubmit"] {
         border-radius: 999px !important;
-        min-height: 42px !important;
+        min-height: 45px !important;
         background: linear-gradient(135deg, #254E70 0%, #3A6EA5 100%) !important;
         border: none !important;
         color: #FFFFFF !important;
-        font-weight: 600 !important;
-        box-shadow: 0 6px 18px rgba(37, 78, 112, 0.22) !important;
+        box-shadow: 0 6px 18px rgba(37, 78, 112, 0.24) !important;
         transition: all 0.2s ease !important;
     }
     div[data-testid="stFormSubmitButton"] button p,
     button[kind="primaryFormSubmit"] p {
         color: #FFFFFF !important;
+        font-size: 1rem !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.01em !important;
     }
     div[data-testid="stFormSubmitButton"] button:hover,
     button[kind="primaryFormSubmit"]:hover {
         background: linear-gradient(135deg, #1E415E 0%, #316092 100%) !important;
         transform: translateY(-1px);
-        box-shadow: 0 8px 22px rgba(37, 78, 112, 0.30) !important;
+        box-shadow: 0 8px 24px rgba(37, 78, 112, 0.32) !important;
     }
 
-    /* Нижние карточки-подсказки в стиле матового стекла */
+    /* Нижние карточки-подсказки: более прозрачные, воздушные, без смайликов */
     .tip-card {
-        background: rgba(255, 255, 255, 0.65);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.42);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.75);
         border-radius: 20px;
-        padding: 1.15rem 1.25rem;
+        padding: 1.15rem 1.3rem;
         height: 100%;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
         transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
     .tip-card:hover {
-        background: rgba(255, 255, 255, 0.88);
+        background: rgba(255, 255, 255, 0.72);
         transform: translateY(-2px);
-        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
     }
     .tip-title {
         font-weight: 600;
-        font-size: 0.95rem;
-        color: #0F172A;
+        font-size: 0.96rem;
+        color: #1E293B;
         margin-bottom: 6px;
     }
     .tip-text {
-        font-size: 0.85rem;
+        font-size: 0.87rem;
         color: #475569;
         line-height: 1.5;
     }
 
-    /* Аккуратное скругление и стеклянная рамка вокруг таблицы результатов */
+    /* Таблица результатов */
     div[data-testid="stDataFrame"] {
         border-radius: 18px !important;
         overflow: hidden !important;
-        border: 1px solid rgba(255, 255, 255, 0.95) !important;
+        border: 1px solid rgba(255, 255, 255, 0.92) !important;
         box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05) !important;
-        background: rgba(255, 255, 255, 0.9) !important;
+        background: rgba(255, 255, 255, 0.92) !important;
     }
 
     .results-header {
@@ -256,13 +288,13 @@ st.markdown(
         justify-content: space-between;
         align-items: center;
         gap: 10px;
-        margin-top: 0.8rem;
-        margin-bottom: 0.5rem;
+        margin-top: 1rem;
+        margin-bottom: 0.55rem;
     }
     .results-count {
         font-size: 1.12rem;
-        font-weight: 700;
-        color: #0F172A;
+        font-weight: 600;
+        color: #1E293B;
     }
     .legend-group {
         display: flex;
@@ -270,10 +302,11 @@ st.markdown(
         font-size: 0.82rem;
         color: #475569;
         align-items: center;
-        background: rgba(255, 255, 255, 0.65);
-        padding: 4px 12px;
+        background: rgba(255, 255, 255, 0.45);
+        backdrop-filter: blur(10px);
+        padding: 5px 13px;
         border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.75);
     }
     .dot-red {
         display: inline-block;
@@ -383,7 +416,7 @@ def df_to_xlsx_bytes(df_export):
 
 @st.cache_resource(ttl=14400)
 def load_data():
-    with st.spinner("⏳ Загружаю актуальную базу данных с Google Диска..."):
+    with st.spinner("Загружаю актуальную базу данных с Google Диска..."):
         download_from_gdrive()
 
     preview = pd.read_csv(LOCAL_FILE, sep=";", compression="gzip", nrows=5, dtype=str)
@@ -450,26 +483,29 @@ def find_col(df, prefix):
     return cols[0] if cols else None
 
 # ==============================================================================
-# 🔝 КОМПАКТНАЯ ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ
+# 🔝 КОМПАКТНАЯ ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ (БЕЗ ПЕСТРЫХ СМАЙЛИКОВ)
 # ==============================================================================
 h_title, h_cat, h_help, h_upd = st.columns([4.4, 1.5, 1.1, 1.3], gap="small", vertical_alignment="center")
 
 with h_title:
-    st.markdown('<h1 class="gisp-title">🔍 Реестр ГИСП · Умный поиск</h1>', unsafe_allow_html=True)
+    st.markdown(
+        '<h1 class="gisp-title">Реестр ГИСП <span class="gisp-title-sub">· Умный поиск</span></h1>',
+        unsafe_allow_html=True,
+    )
 
 with h_cat:
-    st.link_button("🌐 Каталог ГИСП ↗", "https://gisp.gov.ru/goods/#/", width="stretch")
+    st.link_button("Каталог ГИСП ↗", "https://gisp.gov.ru/goods/#/", width="stretch")
 
 with h_help:
-    with st.popover("❓ Справка", width="stretch"):
-        st.markdown("#### 📋 Как открыть характеристики товара")
+    with st.popover("Справка", width="stretch"):
+        st.markdown("#### Как открыть характеристики товара")
         st.markdown(
             "1. Скопируйте **Реестровый номер** из найденной строки (`Ctrl + C`).\n"
             "2. Откройте **[Каталог продукции ГИСП ↗](https://gisp.gov.ru/goods/#/)**.\n"
             "3. В правой колонке найдите поле **«Реестровая запись (ПП РФ № 719)»**, вставьте номер и откройте карточку товара."
         )
         st.divider()
-        st.markdown("#### 💡 Советы по поиску")
+        st.markdown("#### Советы по поиску")
         st.markdown(
             "* **Без окончаний:** вводите `простынь однораз` — поиск найдет все падежи и числа.\n"
             "* **Слова-исключения:** впишите ненужные слова через пробел (например `гель ложка`).\n"
@@ -478,11 +514,11 @@ with h_help:
         st.divider()
         st.markdown(
             f"**Возникла ошибка или есть предложения?**  \n"
-            f"Нажмите *«🔄 Обновить»* справа вверху или напишите на почту: **[{CONTACT_EMAIL}](mailto:{CONTACT_EMAIL})**"
+            f"Нажмите *«Обновить»* справа вверху или напишите на почту: **[{CONTACT_EMAIL}](mailto:{CONTACT_EMAIL})**"
         )
 
 with h_upd:
-    if st.button("🔄 Обновить", width="stretch", help="Загрузить самую свежую базу с Google Диска"):
+    if st.button("Обновить", width="stretch", help="Загрузить самую свежую базу с Google Диска"):
         st.cache_resource.clear()
         st.rerun()
 
@@ -490,13 +526,13 @@ try:
     df, export_info = load_data()
     clean_export_info = export_info.replace("Время выгрузки:", "").strip()
 
-    # Аккуратная статусная строка-бейджи
+    # Полупрозрачная статусная строка
     st.markdown(
         f'<div class="gisp-status-bar">'
-        f'<span class="gisp-pill gisp-pill-green">● База активна</span>'
-        f'<span class="gisp-pill">📊 Записей: <b>{len(df):,}</b></span>'
-        f'<span class="gisp-pill">🕒 Выгрузка ГИСП: <b>{clean_export_info}</b></span>'
-        f'<span class="gisp-pill">📅 Автообновление: будни в 10:00</span>'
+        f'<span class="gisp-pill gisp-pill-green"><span class="status-dot"></span>База активна</span>'
+        f'<span class="gisp-pill">Записей: <b>{len(df):,}</b></span>'
+        f'<span class="gisp-pill">Выгрузка ГИСП: <b>{clean_export_info}</b></span>'
+        f'<span class="gisp-pill">Автообновление: будни в 10:00</span>'
         f'</div>'.replace(",", " "),
         unsafe_allow_html=True,
     )
@@ -513,30 +549,30 @@ try:
     gost_col = find_col(df, 'Изготовл')
 
     # ==========================================================================
-    # 🔎 КАРТОЧКА ПОИСКА В 2 РЯДА (ПРОСТОРНЫЕ ПОЛЯ)
+    # 🔎 ГЛАВНАЯ КАРТОЧКА ПОИСКА (ФОКУС НА ЧИСТОЙ ТИПОГРАФИКЕ, БЕЗ СМАЙЛИКОВ)
     # ==========================================================================
     with st.form("search_form"):
-        r1_c1, r1_c2, r1_c3 = st.columns([2.2, 1.3, 1.5], gap="small")
+        r1_c1, r1_c2, r1_c3 = st.columns([2.2, 1.3, 1.5], gap="medium")
         with r1_c1:
-            prod_query = st.text_input("🏷️ Название товара", placeholder="Например: пробирка вакуумная или контейнер 60 мл")
+            prod_query = st.text_input("Название товара", placeholder="Например: пробирка вакуумная или контейнер 60 мл")
         with r1_c2:
-            exclude_query = st.text_input("🚫 Слова-исключения", placeholder="Например: ложка гель")
+            exclude_query = st.text_input("Слова-исключения", placeholder="Например: ложка гель")
         with r1_c3:
-            comp_query = st.text_input("🏭 Производитель", placeholder="Например: Аспласт, ЕПЗ или ЗМТ")
+            comp_query = st.text_input("Производитель", placeholder="Например: Аспласт, ЕПЗ или ЗМТ")
 
-        r2_c1, r2_c2, r2_c3, r2_c4 = st.columns([1.2, 1.2, 1.5, 1.1], gap="small", vertical_alignment="bottom")
+        r2_c1, r2_c2, r2_c3, r2_c4 = st.columns([1.2, 1.2, 1.5, 1.1], gap="medium", vertical_alignment="bottom")
         with r2_c1:
-            inn_query = st.text_input("🔢 ИНН", placeholder="Например: 7701314910")
+            inn_query = st.text_input("ИНН", placeholder="Например: 7701314910")
         with r2_c2:
-            reg_query = st.text_input("📄 Реестровый номер", placeholder="Например: 10084557")
+            reg_query = st.text_input("Реестровый номер", placeholder="Например: 10084557")
         with r2_c3:
-            okpd_gost_query = st.text_input("📑 ОКПД2 / ТУ / ГОСТ", placeholder="Например: 32.50 или ГОСТ")
+            okpd_gost_query = st.text_input("ОКПД2 / ТУ / ГОСТ", placeholder="Например: 32.50 или ГОСТ")
         with r2_c4:
-            submitted = st.form_submit_button("🔍 Найти", type="primary", width="stretch")
+            submitted = st.form_submit_button("Найти", type="primary", width="stretch")
 
     if prod_query or exclude_query or comp_query or inn_query or reg_query or okpd_gost_query:
         status_box = st.empty()
-        status_box.info("⏳ Идет поиск по базе ГИСП, пожалуйста подождите...")
+        status_box.info("Идет поиск по базе ГИСП, пожалуйста подождите...")
 
         filtered_df = df
 
@@ -668,7 +704,7 @@ try:
 
         if len(display_df) > 0:
             st.download_button(
-                label="📥 Скачать таблицу в Excel (.xlsx)",
+                label="Скачать таблицу в Excel (.xlsx)",
                 data=xlsx_data,
                 file_name="gisp_search_results.xlsx",
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -676,22 +712,22 @@ try:
         
         status_box.empty()
     else:
-        t1, t2, t3 = st.columns(3, gap="small")
+        t1, t2, t3 = st.columns(3, gap="medium")
         with t1:
             st.markdown(
-                '<div class="tip-card"><div class="tip-title">🧠 Умная морфология</div>'
+                '<div class="tip-card"><div class="tip-title">Умная морфология</div>'
                 '<div class="tip-text">Ищите без оглядки на окончания и <b>е/ё</b>: запрос «простынь однораз» найдет все формы слова.</div></div>',
                 unsafe_allow_html=True,
             )
         with t2:
             st.markdown(
-                '<div class="tip-card"><div class="tip-title">🏭 Заводы и исключения</div>'
+                '<div class="tip-card"><div class="tip-title">Заводы и исключения</div>'
                 '<div class="tip-text">Понимает аббревиатуры (<b>ЕПЗ</b>, <b>ЗМТ</b>) и отсекает лишнее через поле <b>«Слова-исключения»</b>.</div></div>',
                 unsafe_allow_html=True,
             )
         with t3:
             st.markdown(
-                '<div class="tip-card"><div class="tip-title">🎨 Контроль сроков и Excel</div>'
+                '<div class="tip-card"><div class="tip-title">Контроль сроков и Excel</div>'
                 '<div class="tip-text">Подсвечивает выписки со сроком менее полугода/года и выгружает чистый файл <b>.xlsx</b>.</div></div>',
                 unsafe_allow_html=True,
             )
