@@ -9,13 +9,17 @@ import pandas as pd
 from xml.sax.saxutils import escape as xml_escape
 
 # Настраиваем широкую страницу
-st.set_page_config(layout="wide", page_title="Поиск ГИСП")
+st.set_page_config(layout="wide", page_title="Реестр ГИСП · Умный поиск", page_icon="🔍")
+
+# ==============================================================================
+# ⚙️ ОСНОВНЫЕ НАСТРОЙКИ (МЕНЯЙ ЗДЕСЬ ПРИ СМЕНЕ ПОЧТЫ ИЛИ GOOGLE ДИСКА)
+# ==============================================================================
+CONTACT_EMAIL = "svch1073@yandex.ru"
+GDRIVE_FILE_ID = "1xwZTu_dHEvLN4RlFzGZu8HxNAOPUCKOz_ndnL"
+LOCAL_FILE = "gisp_data.csv.gz"
 
 # ==============================================================================
 # 📖 СЛОВАРЬ НАРОДНЫХ НАЗВАНИЙ И СОКРАЩЕНИЙ ПРОИЗВОДИТЕЛЕЙ
-# Чтобы добавить новое сокращение, просто допиши строчку ниже по образцу:
-# "короткое_название": "официальное название в реестре",
-# (Если вариантов несколько, раздели их вертикальной чертой | )
 # ==============================================================================
 COMPANY_ALIASES = {
     "змт": "завод медицинских технологий|здравмедтех",
@@ -26,7 +30,6 @@ COMPANY_ALIASES = {
     "елатомовский": "елатомский",
 }
 
-# Автоматическое сокращение организационно-правовых форм в таблице
 LEGAL_FORMS = {
     "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ": "ООО",
     "ПУБЛИЧНОЕ АКЦИОНЕРНОЕ ОБЩЕСТВО": "ПАО",
@@ -41,8 +44,116 @@ LEGAL_FORMS = {
     "НАУЧНО-ПРОИЗВОДСТВЕННОЕ ПРЕДПРИЯТИЕ": "НПП",
 }
 
-GDRIVE_FILE_ID = "1Z1Sq8z_kwfoB16aUNaQfxAiZDM0_ndnL"
-LOCAL_FILE = "gisp_data.csv.gz"
+# Легкий CSS для аккуратных карточек, отступов и статусных бейджей
+st.markdown(
+    """
+    <style>
+    .block-container {
+        padding-top: 1.5rem !important;
+        padding-bottom: 2.5rem !important;
+        max-width: 1440px;
+    }
+    .gisp-title {
+        font-size: 1.85rem;
+        font-weight: 700;
+        color: #0F172A;
+        margin: 0;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+    }
+    .gisp-status-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 8px;
+        margin-bottom: 12px;
+    }
+    .gisp-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        color: #334155;
+    }
+    .gisp-pill-green {
+        background-color: #ECFDF5;
+        border-color: #A7F3D0;
+        color: #065F46;
+    }
+    div[data-testid="stForm"] {
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        padding: 1.25rem 1.4rem;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .tip-card {
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+        height: 100%;
+    }
+    .tip-title {
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: #0F172A;
+        margin-bottom: 4px;
+    }
+    .tip-text {
+        font-size: 0.84rem;
+        color: #64748B;
+        line-height: 1.45;
+    }
+    .results-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: 0.5rem;
+        margin-bottom: 0.4rem;
+    }
+    .results-count {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #0F172A;
+    }
+    .legend-group {
+        display: flex;
+        gap: 12px;
+        font-size: 0.82rem;
+        color: #475569;
+        align-items: center;
+    }
+    .dot-red {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background-color: #FCA5A5;
+        border: 1px solid #EF4444;
+        margin-right: 4px;
+    }
+    .dot-yellow {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background-color: #FDE047;
+        border: 1px solid #EAB308;
+        margin-right: 4px;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 def download_from_gdrive():
     url = f"https://drive.usercontent.google.com/download?id={GDRIVE_FILE_ID}&export=download&confirm=t"
@@ -63,7 +174,6 @@ def shorten_company_name(name):
         res = re.sub(re.escape(full_form), short_form, res, flags=re.IGNORECASE)
     return res
 
-# Быстрая генерация настоящего файла Excel (.xlsx) в памяти без внешних библиотек
 def df_to_xlsx_bytes(df_export):
     buf = io.BytesIO()
     cols = list(df_export.columns)
@@ -182,7 +292,6 @@ def load_data():
     gc.collect()
     return df, export_info
 
-# Умный поиск: отрезает окончания (включая "ь" и "й") и учитывает е/ё
 def get_stem_pattern(word):
     word = word.lower().strip()
     if len(word) > 4:
@@ -197,49 +306,58 @@ def find_col(df, prefix):
     cols = [col for col in df.columns if str(col).startswith(prefix)]
     return cols[0] if cols else None
 
-top_col1, top_col2 = st.columns([4, 1])
-with top_col1:
-    st.title("Умный поиск по реестру ГИСП 🔍")
-    # Заметная ссылка на Каталог продукции ГИСП прямо под названием сайта
-    st.markdown(
-        "🌐 **Нужны подробные технические характеристики товара?** "
-        "Перейдите в 👉 **[Каталог продукции ГИСП (gisp.gov.ru/goods) ↗](https://gisp.gov.ru/goods/#/)**"
-    )
-with top_col2:
-    st.write("")
-    if st.button("🔄 Обновить базу с Google Диска"):
+# ==============================================================================
+# 🔝 КОМПАКТНАЯ ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ
+# ==============================================================================
+h_title, h_cat, h_help, h_upd = st.columns([4.4, 1.5, 1.1, 1.3], gap="small", vertical_alignment="center")
+
+with h_title:
+    st.markdown('<h1 class="gisp-title">🔍 Реестр ГИСП · Умный поиск</h1>', unsafe_allow_html=True)
+
+with h_cat:
+    st.link_button("🌐 Каталог ГИСП ↗", "https://gisp.gov.ru/goods/#/", width="stretch")
+
+with h_help:
+    with st.popover("❓ Справка", width="stretch"):
+        st.markdown("#### 📋 Как открыть характеристики товара")
+        st.markdown(
+            "1. Скопируйте **Реестровый номер** из найденной строки (`Ctrl + C`).\n"
+            "2. Откройте **[Каталог продукции ГИСП ↗](https://gisp.gov.ru/goods/#/)**.\n"
+            "3. В правой колонке найдите поле **«Реестровая запись (ПП РФ № 719)»**, вставьте номер и откройте карточку товара."
+        )
+        st.divider()
+        st.markdown("#### 💡 Советы по поиску")
+        st.markdown(
+            "* **Без окончаний:** вводите `простынь однораз` — поиск найдет все падежи и числа.\n"
+            "* **Слова-исключения:** впишите ненужные слова через пробел (например `гель ложка`).\n"
+            "* **Сокращения заводов:** можно искать по `ЕПЗ`, `ЗМТ`, `Здравмедтех`."
+        )
+        st.divider()
+        st.markdown(
+            f"**Возникла ошибка или есть предложения?**  \n"
+            f"Нажмите *«🔄 Обновить»* справа вверху или напишите на почту: **[{CONTACT_EMAIL}](mailto:{CONTACT_EMAIL})**"
+        )
+
+with h_upd:
+    if st.button("🔄 Обновить", width="stretch", help="Загрузить самую свежую базу с Google Диска"):
         st.cache_resource.clear()
         st.rerun()
 
-# ==============================================================================
-# 💬 БЛОК ПОДСКАЗОК И СВОРАЧИВАЕМЫХ СТРОК (ЗДЕСЬ МОЖНО МЕНЯТЬ ТЕКСТ)
-# ==============================================================================
-with st.expander("❓ Как посмотреть технические характеристики товара в Каталоге ГИСП?"):
-    st.markdown(
-        """
-        1. Найдите нужный товар в нашей таблице ниже и **скопируйте его «Реестровый номер»** (дважды кликните по номеру и нажмите `Ctrl + C`).
-        2. Откройте 👉 **[Каталог продукции ГИСП ↗](https://gisp.gov.ru/goods/#/)**.
-        3. В правой колонке *«Параметры поиска»* опуститесь чуть ниже до поля **«Реестровая запись (ПП РФ № 719)»**, вставьте туда скопированный номер (`Ctrl + V`) и кликните по появившейся карточке товара!
-        """
-    )
-
-with st.expander("❓ Что делать, если выводит ошибку, и секреты умного поиска"):
-    st.markdown(
-        """
-        * **🚫 Слова-исключения:** если в выдаче попадаются лишние товары, просто впишите ненужные слова в поле *«Слова-исключения»* через пробел (например: `гель нестерильная`).
-        * **Если таблица не загрузилась:** попробуйте нажать кнопку **«🔄 Обновить базу с Google Диска»** в правом верхнем углу страницы.
-        * **По всем вопросам и предложениям** (или чтобы добавить новое сокращение производителя) пишите на почту: **[svch1073@yandex.ru](mailto:svch1073@yandex.ru)**
-        """
-    )
-
 try:
     df, export_info = load_data()
-    st.success(
-        f"✅ База готова к работе! Всего записей: **{len(df)}** | "
-        f"🕒 **{export_info}** | "
-        f"📅 *Обновление происходит в 10:00 каждого буднего дня*"
+    clean_export_info = export_info.replace("Время выгрузки:", "").strip()
+
+    # Аккуратная статусная строка-бейджи
+    st.markdown(
+        f'<div class="gisp-status-bar">'
+        f'<span class="gisp-pill gisp-pill-green">● База активна</span>'
+        f'<span class="gisp-pill">📊 Записей: <b>{len(df):,}</b></span>'
+        f'<span class="gisp-pill">🕒 Выгрузка ГИСП: <b>{clean_export_info}</b></span>'
+        f'<span class="gisp-pill">📅 Автообновление: будни в 10:00</span>'
+        f'</div>'.replace(",", " "),
+        unsafe_allow_html=True,
     )
-    
+
     prod_col = find_col(df, 'Наимено')
     comp_col = find_col(df, 'Предприя')
     inn_col = find_col(df, 'ИНН')
@@ -251,35 +369,37 @@ try:
     tnved_col = find_col(df, 'ТН ВЭД')
     gost_col = find_col(df, 'Изготовл')
 
+    # ==========================================================================
+    # 🔎 КАРТОЧКА ПОИСКА В 2 РЯДА (ПРОСТОРНЫЕ ПОЛЯ)
+    # ==========================================================================
     with st.form("search_form"):
-        col1, col2, col3, col4, col5, col6 = st.columns([1.8, 1.4, 1.3, 1.0, 1.1, 1.2])
-        
-        with col1:
-            prod_query = st.text_input("🏷️ Название товара:", placeholder="Например: контейнер 60 мл")
-        with col2:
-            exclude_query = st.text_input("🚫 Слова-исключения:", placeholder="Например: ложка шпатель")
-        with col3:
-            comp_query = st.text_input("🏭 Производитель:", placeholder="Например: ЕПЗ или ЗМТ")
-        with col4:
-            inn_query = st.text_input("🔢 ИНН:", placeholder="Например: 7701314910")
-        with col5:
-            reg_query = st.text_input("📄 Реестровый номер:", placeholder="Например: 10084557")
-        with col6:
-            okpd_gost_query = st.text_input("📑 ОКПД2 / ТУ / ГОСТ:", placeholder="Например: 32.50 или ГОСТ")
+        r1_c1, r1_c2, r1_c3 = st.columns([2.2, 1.3, 1.5], gap="small")
+        with r1_c1:
+            prod_query = st.text_input("🏷️ Название товара", placeholder="Например: пробирка вакуумная или контейнер 60 мл")
+        with r1_c2:
+            exclude_query = st.text_input("🚫 Слова-исключения", placeholder="Например: ложка гель")
+        with r1_c3:
+            comp_query = st.text_input("🏭 Производитель", placeholder="Например: Аспласт, ЕПЗ или ЗМТ")
 
-        submitted = st.form_submit_button("🔍 Найти", type="primary")
+        r2_c1, r2_c2, r2_c3, r2_c4 = st.columns([1.2, 1.2, 1.5, 1.1], gap="small", vertical_alignment="bottom")
+        with r2_c1:
+            inn_query = st.text_input("🔢 ИНН", placeholder="Например: 7701314910")
+        with r2_c2:
+            reg_query = st.text_input("📄 Реестровый номер", placeholder="Например: 10084557")
+        with r2_c3:
+            okpd_gost_query = st.text_input("📑 ОКПД2 / ТУ / ГОСТ", placeholder="Например: 32.50 или ГОСТ")
+        with r2_c4:
+            submitted = st.form_submit_button("🔍 Найти", type="primary", width="stretch")
 
     if prod_query or exclude_query or comp_query or inn_query or reg_query or okpd_gost_query:
         status_box = st.empty()
-        status_box.warning("⏳ Идет поиск по реестру ГИСП и загрузка таблицы, пожалуйста подождите...")
+        status_box.info("⏳ Идет поиск по базе ГИСП, пожалуйста подождите...")
 
         filtered_df = df
 
-        # 1. Поиск по названию товара
         if prod_query and prod_col:
             pos_words = [w for w in prod_query.split() if w.strip() and not w.startswith('-')]
             neg_words = [w[1:] for w in prod_query.split() if w.startswith('-') and len(w) > 1]
-            
             for w in pos_words:
                 pat = get_stem_pattern(w)
                 filtered_df = filtered_df[filtered_df[prod_col].str.contains(pat, case=False, na=False)]
@@ -287,14 +407,12 @@ try:
                 neg_pat = get_stem_pattern(nw)
                 filtered_df = filtered_df[~filtered_df[prod_col].str.contains(neg_pat, case=False, na=False)]
 
-        # 2. Фильтр по отдельному полю "Слова-исключения"
         if exclude_query and prod_col:
             excl_words = [w.strip().lstrip('-') for w in re.split(r'[\s,]+', exclude_query) if w.strip().lstrip('-')]
             for ew in excl_words:
                 neg_pat = get_stem_pattern(ew)
                 filtered_df = filtered_df[~filtered_df[prod_col].str.contains(neg_pat, case=False, na=False)]
 
-        # 3. Поиск по производителю
         if comp_query and comp_col:
             q_clean = comp_query.lower().strip()
             if q_clean in COMPANY_ALIASES:
@@ -310,11 +428,9 @@ try:
                         pat = COMPANY_ALIASES[w_low] if w_low in COMPANY_ALIASES else get_stem_pattern(w)
                         filtered_df = filtered_df[filtered_df[comp_col].str.contains(pat, case=False, na=False)]
 
-        # 4. Поиск по ИНН
         if inn_query and inn_col:
             filtered_df = filtered_df[filtered_df[inn_col].str.contains(re.escape(inn_query.strip()), case=False, na=False)]
 
-        # 5. Поиск по реестровому номеру
         if reg_query and reg_col:
             q = re.escape(reg_query.strip())
             if old_reg_col:
@@ -326,7 +442,6 @@ try:
             else:
                 filtered_df = filtered_df[filtered_df[reg_col].str.contains(q, case=False, na=False)]
 
-        # 6. Поиск по ОКПД2, ТН ВЭД или номеру ТУ / ГОСТ
         if okpd_gost_query:
             for w in okpd_gost_query.split():
                 q_part = re.escape(w.strip())
@@ -349,8 +464,7 @@ try:
 
         priority_cols = [c for c in [prod_col, reg_col, comp_col, inn_col, exp_col, okpd_col, tnved_col, gost_col, ogrn_col] if c and c in display_df.columns]
         other_cols = [c for c in display_df.columns if c not in priority_cols]
-        ordered_cols = priority_cols + other_cols
-        display_df = display_df[ordered_cols]
+        display_df = display_df[priority_cols + other_cols]
 
         xlsx_data = df_to_xlsx_bytes(display_df)
 
@@ -380,23 +494,33 @@ try:
                 yellow_mask = (days_left > 183) & (days_left <= 365)
                 red_mask = days_left <= 183
                 
-                styles.loc[yellow_mask, :] = "background-color: #fff6d1; color: #1a1a1a;"
-                styles.loc[red_mask, :] = "background-color: #ffe6e6; color: #1a1a1a;"
+                styles.loc[yellow_mask, :] = "background-color: #FEF9C3; color: #1E293B;"
+                styles.loc[red_mask, :] = "background-color: #FEE2E2; color: #1E293B;"
             return styles
 
         styled_df = display_df.style.apply(highlight_expiring, axis=None)
 
-        if total_found > 500:
-            st.markdown(f"### Найдено записей: **{total_found}** *(показаны первые 500 — уточните запрос для сужения поиска)*")
-        else:
-            st.markdown(f"### Найдено записей: **{total_found}**")
-
-        st.caption("🎨 **Подсветка сроков действия:** 🔴 *Бледно-красный* — осталось полгода и меньше | 🟡 *Бледно-желтый* — остался год и меньше")
+        count_text = (
+            f"Найдено записей: {total_found} (показаны первые 500 — уточните запрос)"
+            if total_found > 500
+            else f"Найдено записей: {total_found}"
+        )
+        st.markdown(
+            f'<div class="results-header">'
+            f'<div class="results-count">{count_text}</div>'
+            f'<div class="legend-group">'
+            f'<span><span class="dot-red"></span>Осталось ≤ 6 мес.</span>'
+            f'<span><span class="dot-yellow"></span>Осталось ≤ 1 года</span>'
+            f'</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
 
         st.dataframe(
             styled_df,
             width="stretch",
-            column_config=col_config
+            column_config=col_config,
+            hide_index=True,
         )
 
         if len(display_df) > 0:
@@ -404,12 +528,30 @@ try:
                 label="📥 Скачать таблицу в Excel (.xlsx)",
                 data=xlsx_data,
                 file_name="gisp_search_results.xlsx",
-                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             )
         
         status_box.empty()
     else:
-        st.info("👆 Введите данные хотя бы в одно поле выше и нажмите кнопку «🔍 Найти» (или клавишу Enter).")
+        t1, t2, t3 = st.columns(3, gap="small")
+        with t1:
+            st.markdown(
+                '<div class="tip-card"><div class="tip-title">🧠 Умная морфология</div>'
+                '<div class="tip-text">Ищите без оглядки на окончания и <b>е/ё</b>: запрос «простынь однораз» найдет все формы слова.</div></div>',
+                unsafe_allow_html=True,
+            )
+        with t2:
+            st.markdown(
+                '<div class="tip-card"><div class="tip-title">🏭 Заводы и исключения</div>'
+                '<div class="tip-text">Понимает аббревиатуры (<b>ЕПЗ</b>, <b>ЗМТ</b>) и отсекает лишнее через поле <b>«Слова-исключения»</b>.</div></div>',
+                unsafe_allow_html=True,
+            )
+        with t3:
+            st.markdown(
+                '<div class="tip-card"><div class="tip-title">🎨 Контроль сроков и Excel</div>'
+                '<div class="tip-text">Подсвечивает выписки со сроком менее полугода/года и выгружает чистый файл <b>.xlsx</b>.</div></div>',
+                unsafe_allow_html=True,
+            )
 
 except Exception as e:
-    st.error(f"Ошибка загрузки базы: {e}. Пожалуйста, напишите на почту svch1073@yandex.ru")
+    st.error(f"Ошибка загрузки базы: {e}. Пожалуйста, напишите на почту {CONTACT_EMAIL}")
