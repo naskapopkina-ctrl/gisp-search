@@ -44,93 +44,236 @@ LEGAL_FORMS = {
     "НАУЧНО-ПРОИЗВОДСТВЕННОЕ ПРЕДПРИЯТИЕ": "НПП",
 }
 
-# Легкий CSS для аккуратных карточек, отступов и статусных бейджей
+# ==============================================================================
+# 🎨 СОВРЕМЕННЫЙ СПОКОЙНЫЙ ДИЗАЙН: РАССЕЯННЫЙ ФОН + МАТОВОЕ СТЕКЛО
+# ==============================================================================
 st.markdown(
     """
     <style>
-    .block-container {
-        padding-top: 1.5rem !important;
-        padding-bottom: 2.5rem !important;
-        max-width: 1440px;
+    /* Спокойный рассеянный меш-градиент на весь экран (вдохновлено референсом) */
+    .stApp {
+        background-color: #F4F7FB;
+        background-image:
+            radial-gradient(at 8% 12%, rgba(186, 222, 255, 0.52) 0px, transparent 54%),
+            radial-gradient(at 88% 8%, rgba(212, 222, 254, 0.48) 0px, transparent 50%),
+            radial-gradient(at 85% 88%, rgba(202, 238, 232, 0.38) 0px, transparent 55%),
+            radial-gradient(at 14% 84%, rgba(222, 234, 252, 0.48) 0px, transparent 52%);
+        background-attachment: fixed;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
+
+    /* Прозрачная верхняя панель Streamlit, чтобы фон тянулся до самого верха */
+    header[data-testid="stHeader"] {
+        background-color: transparent !important;
+    }
+
+    /* Отступ сверху увеличен, чтобы заголовок и иконка 🔍 не обрезались */
+    .block-container {
+        padding-top: 2.6rem !important;
+        padding-bottom: 2.8rem !important;
+        max-width: 1420px;
+    }
+
     .gisp-title {
-        font-size: 1.85rem;
+        font-size: 1.9rem;
         font-weight: 700;
         color: #0F172A;
         margin: 0;
-        line-height: 1.2;
-        letter-spacing: -0.02em;
+        padding: 4px 0;
+        line-height: 1.25;
+        letter-spacing: -0.025em;
     }
+
+    /* Статусные бейджи в стиле матового стекла */
     .gisp-status-bar {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
         align-items: center;
-        margin-top: 8px;
-        margin-bottom: 12px;
+        margin-top: 10px;
+        margin-bottom: 16px;
     }
     .gisp-pill {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 4px 11px;
+        padding: 5px 13px;
         border-radius: 999px;
         font-size: 0.82rem;
         font-weight: 500;
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
+        background: rgba(255, 255, 255, 0.68);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
         color: #334155;
     }
     .gisp-pill-green {
-        background-color: #ECFDF5;
-        border-color: #A7F3D0;
+        background: rgba(236, 253, 245, 0.78);
+        border-color: rgba(167, 243, 208, 0.9);
         color: #065F46;
     }
-    div[data-testid="stForm"] {
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 14px;
-        padding: 1.25rem 1.4rem;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+
+    /* Верхние кнопки навигации и кнопка скачивания Excel (матовые пилюли) */
+    div[data-testid="stLinkButton"] a,
+    div[data-testid="stPopover"] button,
+    div[data-testid="stButton"] button,
+    div[data-testid="stDownloadButton"] button {
+        border-radius: 999px !important;
+        background: rgba(255, 255, 255, 0.70) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.95) !important;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04) !important;
+        color: #1E293B !important;
+        font-weight: 500 !important;
+        transition: all 0.2s ease !important;
     }
+    div[data-testid="stLinkButton"] a p,
+    div[data-testid="stPopover"] button p,
+    div[data-testid="stButton"] button p,
+    div[data-testid="stDownloadButton"] button p {
+        color: #1E293B !important;
+    }
+    div[data-testid="stLinkButton"] a:hover,
+    div[data-testid="stPopover"] button:hover,
+    div[data-testid="stButton"] button:hover,
+    div[data-testid="stDownloadButton"] button:hover {
+        background: rgba(255, 255, 255, 0.96) !important;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+        border-color: #FFFFFF !important;
+    }
+
+    /* Главная панель формы поиска (большая стеклянная карточка) */
+    div[data-testid="stForm"] {
+        background: rgba(255, 255, 255, 0.72) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.95) !important;
+        border-radius: 24px !important;
+        padding: 1.45rem 1.6rem !important;
+        box-shadow: 0 14px 40px rgba(15, 23, 42, 0.05) !important;
+    }
+
+    /* Заголовки полей ввода */
+    div[data-testid="stTextInput"] label p {
+        font-size: 0.86rem !important;
+        font-weight: 600 !important;
+        color: #334155 !important;
+    }
+
+    /* Воздушные скругленные поля ввода (как строка поиска на референсе) */
+    div[data-baseweb="input"] {
+        background-color: rgba(255, 255, 255, 0.92) !important;
+        border: 1px solid rgba(203, 213, 225, 0.75) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02) !important;
+        transition: all 0.2s ease !important;
+        overflow: hidden;
+    }
+    div[data-baseweb="base-input"] {
+        background-color: transparent !important;
+        border: none !important;
+    }
+    div[data-baseweb="input"] input {
+        color: #0F172A !important;
+        font-size: 0.92rem !important;
+    }
+    div[data-baseweb="input"] input::placeholder {
+        color: #94A3B8 !important;
+    }
+    div[data-baseweb="input"]:focus-within {
+        background-color: #FFFFFF !important;
+        border-color: #4A78A8 !important;
+        box-shadow: 0 0 0 3px rgba(74, 120, 168, 0.16) !important;
+    }
+
+    /* Спокойная, стильная кнопка "Найти" (вместо яркого красного цвета) */
+    div[data-testid="stFormSubmitButton"] button,
+    button[kind="primaryFormSubmit"] {
+        border-radius: 999px !important;
+        min-height: 42px !important;
+        background: linear-gradient(135deg, #254E70 0%, #3A6EA5 100%) !important;
+        border: none !important;
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
+        box-shadow: 0 6px 18px rgba(37, 78, 112, 0.22) !important;
+        transition: all 0.2s ease !important;
+    }
+    div[data-testid="stFormSubmitButton"] button p,
+    button[kind="primaryFormSubmit"] p {
+        color: #FFFFFF !important;
+    }
+    div[data-testid="stFormSubmitButton"] button:hover,
+    button[kind="primaryFormSubmit"]:hover {
+        background: linear-gradient(135deg, #1E415E 0%, #316092 100%) !important;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 22px rgba(37, 78, 112, 0.30) !important;
+    }
+
+    /* Нижние карточки-подсказки в стиле матового стекла */
     .tip-card {
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 12px;
-        padding: 1rem 1.15rem;
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        border-radius: 20px;
+        padding: 1.15rem 1.25rem;
         height: 100%;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .tip-card:hover {
+        background: rgba(255, 255, 255, 0.88);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
     }
     .tip-title {
         font-weight: 600;
-        font-size: 0.92rem;
+        font-size: 0.95rem;
         color: #0F172A;
-        margin-bottom: 4px;
+        margin-bottom: 6px;
     }
     .tip-text {
-        font-size: 0.84rem;
-        color: #64748B;
-        line-height: 1.45;
+        font-size: 0.85rem;
+        color: #475569;
+        line-height: 1.5;
     }
+
+    /* Аккуратное скругление и стеклянная рамка вокруг таблицы результатов */
+    div[data-testid="stDataFrame"] {
+        border-radius: 18px !important;
+        overflow: hidden !important;
+        border: 1px solid rgba(255, 255, 255, 0.95) !important;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05) !important;
+        background: rgba(255, 255, 255, 0.9) !important;
+    }
+
     .results-header {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
         gap: 10px;
-        margin-top: 0.5rem;
-        margin-bottom: 0.4rem;
+        margin-top: 0.8rem;
+        margin-bottom: 0.5rem;
     }
     .results-count {
-        font-size: 1.15rem;
+        font-size: 1.12rem;
         font-weight: 700;
         color: #0F172A;
     }
     .legend-group {
         display: flex;
-        gap: 12px;
+        gap: 14px;
         font-size: 0.82rem;
         color: #475569;
         align-items: center;
+        background: rgba(255, 255, 255, 0.65);
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
     }
     .dot-red {
         display: inline-block;
@@ -139,7 +282,7 @@ st.markdown(
         border-radius: 3px;
         background-color: #FCA5A5;
         border: 1px solid #EF4444;
-        margin-right: 4px;
+        margin-right: 5px;
     }
     .dot-yellow {
         display: inline-block;
@@ -148,7 +291,7 @@ st.markdown(
         border-radius: 3px;
         background-color: #FDE047;
         border: 1px solid #EAB308;
-        margin-right: 4px;
+        margin-right: 5px;
     }
     </style>
     """,
