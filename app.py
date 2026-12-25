@@ -145,6 +145,12 @@ st.markdown(
         font-size: 0.9rem !important;
         transition: all 0.2s ease !important;
     }
+    div[data-testid="stDownloadButton"] button {
+        height: 40px !important;
+        min-height: 40px !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
     div[data-testid="stLinkButton"] a p,
     div[data-testid="stPopover"] button p,
     div[data-testid="stButton"] button p,
@@ -267,16 +273,17 @@ st.markdown(
         line-height: 1.5;
     }
 
-    /* Таблица результатов: ВАЖНО — внешняя обёртка overflow: visible, чтобы панель (Поиск / Развернуть) не обрезалась! */
+    /* Таблица результатов: внешняя обёртка не обрезает прикреплённую снизу справа панель инструментов */
+    div[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]),
     div[data-testid="stDataFrame"] {
         overflow: visible !important;
+        position: relative !important;
         background: transparent !important;
         border: none !important;
         box-shadow: none !important;
-        margin-top: 6px !important;
+        margin-top: 0 !important;
     }
 
-    /* Скругление и тень только на внутренней сетке таблицы */
     div[data-testid="stDataFrame"] [data-testid="stDataFrameResizable"] {
         border-radius: 18px !important;
         overflow: hidden !important;
@@ -285,27 +292,51 @@ st.markdown(
         background: rgba(255, 255, 255, 0.92) !important;
     }
 
-    /* В полноэкранном режиме убираем скругление, чтобы таблица занимала ровно весь экран */
+    /* В полноэкранном режиме убираем скругление и возвращаем панель в правый верхний угол экрана */
     [data-testid="stFullScreenFrame"] [data-testid="stDataFrameResizable"] {
         border-radius: 0 !important;
     }
+    [data-testid="stFullScreenFrame"] [data-testid="stElementToolbar"] {
+        position: absolute !important;
+        inset: 10px 10px auto auto !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
 
-    /* Всегда видимая стеклянная панель таблицы (Поиск внутри, Развернуть, Столбцы, CSV) */
-    div[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]) [data-testid="stElementToolbar"],
-    div[data-testid="stDataFrame"] [data-testid="stElementToolbar"] {
+    /* ЖЁСТКАЯ ФИКСАЦИЯ панели таблицы [Поиск / Развернуть] СНИЗУ СПРАВА (симметрично кнопке Excel), БЕЗ СКАЧКОВ */
+    div[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]):not(:has([data-testid="stFullScreenFrame"])) [data-testid="stElementToolbar"],
+    div[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]):not(:has([data-testid="stFullScreenFrame"])):hover [data-testid="stElementToolbar"],
+    div[data-testid="stDataFrame"]:hover [data-testid="stElementToolbar"] {
+        position: absolute !important;
+        inset: auto 0 -56px auto !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
         opacity: 1 !important;
         visibility: visible !important;
         pointer-events: auto !important;
-        background: rgba(255, 255, 255, 0.82) !important;
-        backdrop-filter: blur(12px) !important;
-        -webkit-backdrop-filter: blur(12px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.95) !important;
+        height: 40px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        background: rgba(255, 255, 255, 0.46) !important;
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.78) !important;
         border-radius: 999px !important;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07) !important;
-        padding: 2px 6px !important;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+        padding: 0 8px !important;
         z-index: 20 !important;
     }
 
+    /* На очень узких экранах телефонов делаем отступ, чтобы панель и кнопка Excel не столкнулись */
+    @media (max-width: 520px) {
+        div[data-testid="stDataFrame"] {
+            margin-bottom: 48px !important;
+        }
+    }
+
+    /* Верхний ряд над таблицей: слева счётчик, справа плашки сроков действия */
     .results-header {
         display: flex;
         flex-wrap: wrap;
@@ -313,32 +344,25 @@ st.markdown(
         align-items: center;
         gap: 10px;
         margin-top: 1rem;
-        margin-bottom: 0.75rem;
-        padding-right: 170px;
+        margin-bottom: 0.65rem;
     }
     .results-count {
         font-size: 1.12rem;
         font-weight: 600;
         color: #1E293B;
     }
-    .legend-wrap {
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-    }
     .legend-group {
         display: inline-flex;
         gap: 14px;
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         color: #475569;
         align-items: center;
-        background: rgba(255, 255, 255, 0.48);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        padding: 8px 16px;
+        background: rgba(255, 255, 255, 0.45);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 5px 13px;
         border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.78);
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.75);
     }
     .dot-red {
         display: inline-block;
@@ -539,7 +563,7 @@ with h_help:
         st.divider()
         st.markdown("#### Советы по поиску")
         st.markdown(
-            "* **Поиск внутри таблицы и полный экран:** нажмите иконку лупы или стрелок в правом верхнем углу над таблицей.\n"
+            "* **Поиск внутри таблицы и полный экран:** панель с лупой и стрелками находится прямо под таблицей справа.\n"
             "* **Без окончаний:** вводите `простынь однораз` — поиск найдет все падежи и числа.\n"
             "* **Слова-исключения:** впишите ненужные слова через пробел (например `гель ложка`).\n"
             "* **Сокращения заводов:** можно искать по `ЕПЗ`, `ЗМТ`, `Здравмедтех`."
@@ -713,10 +737,14 @@ try:
             if total_found > 500
             else f"Найдено записей: {total_found}"
         )
-        # Справа вверху оставляем свободное место под всегда видимую панель таблицы (Поиск / Развернуть)
+        # Верхний ряд: слева счётчик, справа — цветная легенда
         st.markdown(
             f'<div class="results-header">'
             f'<div class="results-count">{count_text}</div>'
+            f'<div class="legend-group">'
+            f'<span><span class="dot-red"></span>Осталось ≤ 6 мес.</span>'
+            f'<span><span class="dot-yellow"></span>Осталось ≤ 1 года</span>'
+            f'</div>'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -728,26 +756,16 @@ try:
             hide_index=True,
         )
 
-        # Симметричный нижний ряд: слева кнопка выгрузки Excel, справа — легенда сроков действия
-        b_left, b_right = st.columns([1.4, 2.6], vertical_alignment="center")
-        with b_left:
-            if len(display_df) > 0:
-                st.download_button(
-                    label="Скачать таблицу в Excel (.xlsx)",
-                    data=xlsx_data,
-                    file_name="gisp_search_results.xlsx",
-                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                )
-        with b_right:
-            st.markdown(
-                '<div class="legend-wrap">'
-                '<div class="legend-group">'
-                '<span><span class="dot-red"></span>Осталось ≤ 6 мес.</span>'
-                '<span><span class="dot-yellow"></span>Осталось ≤ 1 года</span>'
-                '</div>'
-                '</div>',
-                unsafe_allow_html=True,
+        # Нижний ряд: слева кнопка Excel, а справа на этом же уровне — зафиксированная панель [Поиск / Развернуть]
+        if len(display_df) > 0:
+            st.download_button(
+                label="Скачать таблицу в Excel (.xlsx)",
+                data=xlsx_data,
+                file_name="gisp_search_results.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             )
+        else:
+            st.markdown('<div style="height: 46px;"></div>', unsafe_allow_html=True)
         
         status_box.empty()
     else:
