@@ -191,6 +191,8 @@ st.markdown(
         width: 40px !important;
         min-width: 40px !important;
         max-width: 40px !important;
+        display: flex !important;
+        justify-content: flex-end !important;
     }
     @media (max-width: 460px) {
         div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]),
@@ -219,22 +221,29 @@ st.markdown(
         box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
     }
 
-    /* Центруем обёртку самого значка (ТОЛЬКО то, что относится к stMarkdownContainer) */
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button :has(> [data-testid="stMarkdownContainer"]),
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button :has(> [data-testid="stMarkdownContainer"]),
+    /* Обнуляем отступы и gap на ВСЕХ внутренних обёртках кнопок */
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button *,
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button *,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button *,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button * {
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+    }
+
+    /* Центруем обёртки самого значка */
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button :has([data-testid="stMarkdownContainer"]),
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button :has([data-testid="stMarkdownContainer"]),
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] [data-testid="stMarkdownContainer"],
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] [data-testid="stMarkdownContainer"],
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] [data-testid="stMarkdownContainer"] p,
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] [data-testid="stMarkdownContainer"] p,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button :has(> [data-testid="stMarkdownContainer"]),
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button :has(> [data-testid="stMarkdownContainer"]),
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button :has([data-testid="stMarkdownContainer"]),
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button :has([data-testid="stMarkdownContainer"]),
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] [data-testid="stMarkdownContainer"],
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] [data-testid="stMarkdownContainer"],
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] [data-testid="stMarkdownContainer"] p,
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] [data-testid="stMarkdownContainer"] p {
-        margin: 0 !important;
-        padding: 0 !important;
-        gap: 0 !important;
         width: auto !important;
         display: flex !important;
         align-items: center !important;
@@ -242,7 +251,7 @@ st.markdown(
         line-height: 1 !important;
     }
 
-    /* Аккуратный размер и цвет ТОЛЬКО нашего значка внутри stMarkdownContainer */
+    /* Аккуратный размер 16px и спокойный графитовый цвет */
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] [data-testid="stMarkdownContainer"] [data-testid="stIconMaterial"],
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] [data-testid="stMarkdownContainer"] [data-testid="stIconMaterial"],
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] [data-testid="stMarkdownContainer"] [data-testid="stIconMaterial"],
@@ -255,7 +264,6 @@ st.markdown(
         align-items: center !important;
         justify-content: center !important;
         color: #475569 !important;
-        margin: 0 !important;
         transition: color 0.2s ease !important;
     }
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button:hover [data-testid="stMarkdownContainer"] [data-testid="stIconMaterial"],
@@ -265,7 +273,7 @@ st.markdown(
         color: #1E293B !important;
     }
 
-    /* УДАЛЯЕМ НАЧИСТО стрелочку ⌄ и её обёртку в st.popover (правило в самом конце, чтобы никто его не перебил!) */
+    /* Полностью удаляем стрелочку ⌄ и её обёртку в st.popover */
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button svg,
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button [data-testid="stIconMaterial"]:not([data-testid="stMarkdownContainer"] *),
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button :not([data-testid="stMarkdownContainer"]):not([data-testid="stMarkdownContainer"] *):not(:has([data-testid="stMarkdownContainer"])),
@@ -274,6 +282,7 @@ st.markdown(
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] button :not([data-testid="stMarkdownContainer"]):not([data-testid="stMarkdownContainer"] *):not(:has([data-testid="stMarkdownContainer"])) {
         display: none !important;
         width: 0 !important;
+        height: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
     }
@@ -874,121 +883,69 @@ try:
             df_kwargs["height"] = 600
         st.dataframe(styled_df, **df_kwargs)
 
-       /* Нижний ряд: строго одна строка (nowrap), Excel слева, три круглые кнопки 40x40 справа */
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]),
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) {
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-        gap: 8px !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) > div[data-testid="stColumn"]:nth-child(1),
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) > div[data-testid="stColumn"]:nth-child(1) {
-        flex: 0 0 auto !important;
-        width: auto !important;
-        min-width: 0 !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) > div[data-testid="stColumn"]:nth-child(2),
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) > div[data-testid="stColumn"]:nth-child(2) {
-        flex: 1 1 0% !important;
-        width: auto !important;
-        min-width: 4px !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) > div[data-testid="stColumn"]:nth-child(n+3),
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) > div[data-testid="stColumn"]:nth-child(n+3) {
-        flex: 0 0 40px !important;
-        width: 40px !important;
-        min-width: 40px !important;
-        max-width: 40px !important;
-        display: flex !important;
-        justify-content: flex-end !important;
-    }
+        # Симметричный нижний ряд: слева кнопка Excel, справа — три круглые кнопки 40x40px
+        b_left, b_spacer, b_eye, b_find, b_expand = st.columns(
+            [2.4, 6.0, 0.34, 0.34, 0.34],
+            gap="small",
+            vertical_alignment="center",
+        )
+        with b_left:
+            if len(view_df) > 0:
+                xlsx_data = df_to_xlsx_bytes(view_df)
+                st.download_button(
+                    label="Скачать таблицу в Excel (.xlsx)",
+                    data=xlsx_data,
+                    file_name="gisp_search_results.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                )
+            else:
+                st.markdown('<span class="bottom-bar-marker"></span>', unsafe_allow_html=True)
 
-    /* Круглая форма 40x40px в точности в стиле кнопки "Скачать таблицу..." */
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button,
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button {
-        width: 40px !important;
-        min-width: 40px !important;
-        max-width: 40px !important;
-        height: 40px !important;
-        min-height: 40px !important;
-        padding: 0 !important;
-        gap: 0 !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        background: rgba(255, 255, 255, 0.46) !important;
-        border: 1px solid rgba(255, 255, 255, 0.78) !important;
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
-    }
+        with b_eye:
+            with st.popover(":material/visibility:", help="Выбрать видимые столбцы"):
+                st.markdown("**Отображаемые столбцы**")
+                st.button("Показать все", on_click=reset_visible_cols, args=(all_cols,), width="stretch")
+                with st.container(height=260):
+                    for c in all_cols:
+                        st.checkbox(c, value=True, key=f"vis_col_{c}")
 
-    /* Полностью прячем саму стрелочку ⌄ и её обёртки внутри кнопки popover */
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button svg,
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button [data-testid="stIconMaterial"]:not([data-testid="stMarkdownContainer"] *),
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button span:not([data-testid="stMarkdownContainer"] *):not(:has([data-testid="stMarkdownContainer"])),
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button div:not([data-testid="stMarkdownContainer"]):not([data-testid="stMarkdownContainer"] *):not(:has([data-testid="stMarkdownContainer"])),
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button svg,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button [data-testid="stIconMaterial"]:not([data-testid="stMarkdownContainer"] *),
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button span:not([data-testid="stMarkdownContainer"] *):not(:has([data-testid="stMarkdownContainer"])),
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button div:not([data-testid="stMarkdownContainer"]):not([data-testid="stMarkdownContainer"] *):not(:has([data-testid="stMarkdownContainer"])) {
-        display: none !important;
-        width: 0 !important;
-        height: 0 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
+        with b_find:
+            with st.popover(":material/search:", help="Поиск внутри выведенной таблицы"):
+                st.text_input(
+                    "Поиск только в этой таблице",
+                    placeholder="Уточните слово, цифру или ТУ...",
+                    key="inner_table_search",
+                )
+                if st.session_state.get("inner_table_search"):
+                    st.button("Сбросить фильтр", on_click=clear_inner_search, width="stretch")
 
-    /* Обнуляем ВСЕ внутренние отступы и gap, чтобы иконка стояла идеально по центру */
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button *,
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button *,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button *,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button * {
-        margin: 0 !important;
-        padding: 0 !important;
-        gap: 0 !important;
-    }
-
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button > :has([data-testid="stMarkdownContainer"]),
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button > :has([data-testid="stMarkdownContainer"]),
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] [data-testid="stMarkdownContainer"],
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] [data-testid="stMarkdownContainer"],
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] [data-testid="stMarkdownContainer"] p,
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] [data-testid="stMarkdownContainer"] p,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button > :has([data-testid="stMarkdownContainer"]),
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button > :has([data-testid="stMarkdownContainer"]),
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] [data-testid="stMarkdownContainer"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] [data-testid="stMarkdownContainer"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] [data-testid="stMarkdownContainer"] p,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] [data-testid="stMarkdownContainer"] p {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        line-height: 1 !important;
-        width: auto !important;
-    }
-
-    /* Аккуратный размер 16px и спокойный графитовый цвет */
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] button [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] button [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] button [data-testid="stIconMaterial"] {
-        font-size: 16px !important;
-        width: 16px !important;
-        height: 16px !important;
-        line-height: 16px !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        color: #475569 !important;
-        transition: color 0.2s ease !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button:hover [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] button:hover [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] button:hover [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] button:hover [data-testid="stIconMaterial"] {
-        color: #1E293B !important;
-    }
+        with b_expand:
+            st.button(
+                ":material/close_fullscreen:" if is_expanded else ":material/open_in_full:",
+                help="Свернуть таблицу обратно к поиску" if is_expanded else "Развернуть таблицу на весь экран",
+                on_click=toggle_expand,
+            )
+    else:
+        st.session_state["table_expanded"] = False
+        t1, t2, t3 = st.columns(3, gap="medium")
+        with t1:
+            st.markdown(
+                '<div class="tip-card"><div class="tip-title">Умная морфология</div>'
+                '<div class="tip-text">Ищите без оглядки на окончания и <b>е/ё</b>: запрос «простынь однораз» найдет все формы слова.</div></div>',
+                unsafe_allow_html=True,
+            )
+        with t2:
+            st.markdown(
+                '<div class="tip-card"><div class="tip-title">Заводы и исключения</div>'
+                '<div class="tip-text">Понимает аббревиатуры (<b>ЕПЗ</b>, <b>ЗМТ</b>) и отсекает лишнее через поле <b>«Слова-исключения»</b>.</div></div>',
+                unsafe_allow_html=True,
+            )
+        with t3:
+            st.markdown(
+                '<div class="tip-card"><div class="tip-title">Контроль сроков и Excel</div>'
+                '<div class="tip-text">Подсвечивает выписки со сроком менее полугода/года и выгружает чистый файл <b>.xlsx</b>.</div></div>',
+                unsafe_allow_html=True,
+            )
 
 except Exception as e:
     st.error(f"Ошибка загрузки базы: {e}. Пожалуйста, напишите на почту {CONTACT_EMAIL}")
