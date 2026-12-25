@@ -165,22 +165,41 @@ st.markdown(
         border-color: #FFFFFF !important;
     }
 
-    /* Нижний ряд: 3 круглые кнопки справа ровно 40x40px, в стиле кнопки "Скачать таблицу..." */
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) > div[data-testid="stColumn"]:nth-child(n+3),
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) > div[data-testid="stColumn"]:nth-child(n+3) {
+    /* НИЖНЯЯ СТРОКА ПОД ТАБЛИЦЕЙ: строго в одну линию, слева Excel, справа 3 ровных круга 40x40px */
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]),
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) > div[data-testid="stColumn"]:nth-child(1),
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) > div[data-testid="stColumn"]:nth-child(1) {
         flex: 0 0 auto !important;
         width: auto !important;
         min-width: 0 !important;
-        display: flex !important;
-        justify-content: flex-end !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) > div[data-testid="stColumn"]:nth-child(2),
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) > div[data-testid="stColumn"]:nth-child(2) {
+        flex: 1 1 0% !important;
+        width: auto !important;
+        min-width: 0 !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) > div[data-testid="stColumn"]:nth-child(n+3),
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) > div[data-testid="stColumn"]:nth-child(n+3) {
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        max-width: 40px !important;
+    }
+    @media (max-width: 460px) {
+        div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]),
+        div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) {
+            flex-wrap: wrap !important;
+        }
     }
 
-    /* Убираем скрытую обёртку стрелочки у st.popover, из-за которой иконки съезжали влево */
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button > :not([data-testid="stMarkdownContainer"]):not(:has([data-testid="stMarkdownContainer"])),
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button > :not([data-testid="stMarkdownContainer"]):not(:has([data-testid="stMarkdownContainer"])) {
-        display: none !important;
-    }
-
+    /* Сами 3 круглые кнопки 40x40px */
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button,
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button,
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button,
@@ -200,21 +219,22 @@ st.markdown(
         box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
     }
 
-    /* Сбрасываем любые отступы внутри кнопки, чтобы символ стоял строго по центру */
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button > *,
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button > *,
+    /* Центруем обёртку самого значка (ТОЛЬКО то, что относится к stMarkdownContainer) */
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button :has(> [data-testid="stMarkdownContainer"]),
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button :has(> [data-testid="stMarkdownContainer"]),
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] [data-testid="stMarkdownContainer"],
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] [data-testid="stMarkdownContainer"],
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] [data-testid="stMarkdownContainer"] p,
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] [data-testid="stMarkdownContainer"] p,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button > *,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button > *,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button :has(> [data-testid="stMarkdownContainer"]),
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button :has(> [data-testid="stMarkdownContainer"]),
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] [data-testid="stMarkdownContainer"],
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] [data-testid="stMarkdownContainer"],
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] [data-testid="stMarkdownContainer"] p,
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] [data-testid="stMarkdownContainer"] p {
         margin: 0 !important;
         padding: 0 !important;
+        gap: 0 !important;
         width: auto !important;
         display: flex !important;
         align-items: center !important;
@@ -222,11 +242,11 @@ st.markdown(
         line-height: 1 !important;
     }
 
-    /* Небольшой, аккуратный и спокойный значок (16px) под стать тексту кнопки Excel */
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] button [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] button [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] button [data-testid="stIconMaterial"] {
+    /* Аккуратный размер и цвет ТОЛЬКО нашего значка внутри stMarkdownContainer */
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] [data-testid="stMarkdownContainer"] [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] [data-testid="stMarkdownContainer"] [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] [data-testid="stMarkdownContainer"] [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] [data-testid="stMarkdownContainer"] [data-testid="stIconMaterial"] {
         font-size: 16px !important;
         width: 16px !important;
         height: 16px !important;
@@ -238,11 +258,24 @@ st.markdown(
         margin: 0 !important;
         transition: color 0.2s ease !important;
     }
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button:hover [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] button:hover [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] button:hover [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] button:hover [data-testid="stIconMaterial"] {
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button:hover [data-testid="stMarkdownContainer"] [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] button:hover [data-testid="stMarkdownContainer"] [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] button:hover [data-testid="stMarkdownContainer"] [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] button:hover [data-testid="stMarkdownContainer"] [data-testid="stIconMaterial"] {
         color: #1E293B !important;
+    }
+
+    /* УДАЛЯЕМ НАЧИСТО стрелочку ⌄ и её обёртку в st.popover (правило в самом конце, чтобы никто его не перебил!) */
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button svg,
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button [data-testid="stIconMaterial"]:not([data-testid="stMarkdownContainer"] *),
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button :not([data-testid="stMarkdownContainer"]):not([data-testid="stMarkdownContainer"] *):not(:has([data-testid="stMarkdownContainer"])),
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] button svg,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] button [data-testid="stIconMaterial"]:not([data-testid="stMarkdownContainer"] *),
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] button :not([data-testid="stMarkdownContainer"]):not([data-testid="stMarkdownContainer"] *):not(:has([data-testid="stMarkdownContainer"])) {
+        display: none !important;
+        width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
     /* ГЛАВНЫЙ БЛОК С ПОИСКОМ */
@@ -841,7 +874,7 @@ try:
             df_kwargs["height"] = 600
         st.dataframe(styled_df, **df_kwargs)
 
-        # Симметричный нижний ряд: слева кнопка Excel, справа — три круглые кнопки 40x40px
+        # Симметричный нижний ряд: слева кнопка Excel, справа — три круглые кнопки 40x40px в одну линию
         b_left, b_spacer, b_eye, b_find, b_expand = st.columns(
             [2.4, 6.0, 0.34, 0.34, 0.34],
             gap="small",
