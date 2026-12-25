@@ -50,24 +50,20 @@ LEGAL_FORMS = {
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
     /* Спокойный фон с мягким световым ореолом (подсветкой) за главным блоком поиска */
     .stApp {
         background-color: #EEF3FA;
         background-image:
-            /* Основная мягкая подсветка прямо за панелью поиска */
             radial-gradient(ellipse 64% 38% at 50% 36%, rgba(147, 197, 253, 0.56) 0%, rgba(191, 219, 254, 0.30) 46%, transparent 78%),
             radial-gradient(ellipse 46% 28% at 62% 33%, rgba(196, 181, 253, 0.28) 0%, transparent 70%),
-            /* Мягкие фоновые переливы по краям */
             radial-gradient(at 10% 10%, rgba(210, 228, 252, 0.55) 0px, transparent 50%),
             radial-gradient(at 90% 88%, rgba(204, 238, 232, 0.34) 0px, transparent 55%);
         background-attachment: fixed;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     .stApp input, .stApp button {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
     }
 
     header[data-testid="stHeader"] {
@@ -80,9 +76,9 @@ st.markdown(
         max-width: 1400px;
     }
 
-    /* Гармоничный, легкий заголовок без тяжелых иконок */
+    /* Гармоничный, легкий заголовок */
     .gisp-title {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         font-size: 1.65rem;
         font-weight: 600;
         color: #1E293B;
@@ -96,7 +92,7 @@ st.markdown(
         color: #64748B;
     }
 
-    /* Второстепенные элементы: более легкие и полупрозрачные */
+    /* Второстепенные элементы: полупрозрачные капсулы */
     .gisp-status-bar {
         display: flex;
         flex-wrap: wrap;
@@ -166,7 +162,7 @@ st.markdown(
         border-color: #FFFFFF !important;
     }
 
-    /* ГЛАВНЫЙ БЛОК С ПОИСКОМ: светлый, фокусный, с мягким ореолом подсветки */
+    /* ГЛАВНЫЙ БЛОК С ПОИСКОМ */
     div[data-testid="stForm"] {
         background: rgba(255, 255, 255, 0.84) !important;
         backdrop-filter: blur(24px) !important;
@@ -180,7 +176,6 @@ st.markdown(
             inset 0 1px 0 rgba(255, 255, 255, 1) !important;
     }
 
-    /* Увеличенные, четкие подписи полей без смайликов */
     div[data-testid="stTextInput"] label p {
         font-size: 0.96rem !important;
         font-weight: 500 !important;
@@ -188,7 +183,6 @@ st.markdown(
         margin-bottom: 4px !important;
     }
 
-    /* Чистые белые капсулы полей ввода с увеличенным шрифтом */
     div[data-baseweb="input"] {
         background-color: #FFFFFF !important;
         border: 1px solid rgba(148, 163, 184, 0.36) !important;
@@ -244,7 +238,7 @@ st.markdown(
         box-shadow: 0 8px 24px rgba(37, 78, 112, 0.32) !important;
     }
 
-    /* Нижние карточки-подсказки: более прозрачные, воздушные, без смайликов */
+    /* Нижние карточки-подсказки */
     .tip-card {
         background: rgba(255, 255, 255, 0.42);
         backdrop-filter: blur(14px);
@@ -273,13 +267,43 @@ st.markdown(
         line-height: 1.5;
     }
 
-    /* Таблица результатов */
+    /* Таблица результатов: ВАЖНО — внешняя обёртка overflow: visible, чтобы панель (Поиск / Развернуть) не обрезалась! */
     div[data-testid="stDataFrame"] {
+        overflow: visible !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin-top: 6px !important;
+    }
+
+    /* Скругление и тень только на внутренней сетке таблицы */
+    div[data-testid="stDataFrame"] [data-testid="stDataFrameResizable"] {
         border-radius: 18px !important;
         overflow: hidden !important;
         border: 1px solid rgba(255, 255, 255, 0.92) !important;
         box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05) !important;
         background: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    /* В полноэкранном режиме убираем скругление, чтобы таблица занимала ровно весь экран */
+    [data-testid="stFullScreenFrame"] [data-testid="stDataFrameResizable"] {
+        border-radius: 0 !important;
+    }
+
+    /* Всегда видимая стеклянная панель таблицы (Поиск внутри, Развернуть, Столбцы, CSV) */
+    div[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]) [data-testid="stElementToolbar"],
+    div[data-testid="stDataFrame"] [data-testid="stElementToolbar"] {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        background: rgba(255, 255, 255, 0.82) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.95) !important;
+        border-radius: 999px !important;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07) !important;
+        padding: 2px 6px !important;
+        z-index: 20 !important;
     }
 
     .results-header {
@@ -289,24 +313,32 @@ st.markdown(
         align-items: center;
         gap: 10px;
         margin-top: 1rem;
-        margin-bottom: 0.55rem;
+        margin-bottom: 0.75rem;
+        padding-right: 170px;
     }
     .results-count {
         font-size: 1.12rem;
         font-weight: 600;
         color: #1E293B;
     }
-    .legend-group {
+    .legend-wrap {
         display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+    .legend-group {
+        display: inline-flex;
         gap: 14px;
-        font-size: 0.82rem;
+        font-size: 0.84rem;
         color: #475569;
         align-items: center;
-        background: rgba(255, 255, 255, 0.45);
-        backdrop-filter: blur(10px);
-        padding: 5px 13px;
+        background: rgba(255, 255, 255, 0.48);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 8px 16px;
         border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.78);
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
     .dot-red {
         display: inline-block;
@@ -483,7 +515,7 @@ def find_col(df, prefix):
     return cols[0] if cols else None
 
 # ==============================================================================
-# 🔝 КОМПАКТНАЯ ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ (БЕЗ ПЕСТРЫХ СМАЙЛИКОВ)
+# 🔝 КОМПАКТНАЯ ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ
 # ==============================================================================
 h_title, h_cat, h_help, h_upd = st.columns([4.4, 1.5, 1.1, 1.3], gap="small", vertical_alignment="center")
 
@@ -507,6 +539,7 @@ with h_help:
         st.divider()
         st.markdown("#### Советы по поиску")
         st.markdown(
+            "* **Поиск внутри таблицы и полный экран:** нажмите иконку лупы или стрелок в правом верхнем углу над таблицей.\n"
             "* **Без окончаний:** вводите `простынь однораз` — поиск найдет все падежи и числа.\n"
             "* **Слова-исключения:** впишите ненужные слова через пробел (например `гель ложка`).\n"
             "* **Сокращения заводов:** можно искать по `ЕПЗ`, `ЗМТ`, `Здравмедтех`."
@@ -526,7 +559,6 @@ try:
     df, export_info = load_data()
     clean_export_info = export_info.replace("Время выгрузки:", "").strip()
 
-    # Полупрозрачная статусная строка
     st.markdown(
         f'<div class="gisp-status-bar">'
         f'<span class="gisp-pill gisp-pill-green"><span class="status-dot"></span>База активна</span>'
@@ -548,9 +580,6 @@ try:
     tnved_col = find_col(df, 'ТН ВЭД')
     gost_col = find_col(df, 'Изготовл')
 
-    # ==========================================================================
-    # 🔎 ГЛАВНАЯ КАРТОЧКА ПОИСКА (ФОКУС НА ЧИСТОЙ ТИПОГРАФИКЕ, БЕЗ СМАЙЛИКОВ)
-    # ==========================================================================
     with st.form("search_form"):
         r1_c1, r1_c2, r1_c3 = st.columns([2.2, 1.3, 1.5], gap="medium")
         with r1_c1:
@@ -684,13 +713,10 @@ try:
             if total_found > 500
             else f"Найдено записей: {total_found}"
         )
+        # Справа вверху оставляем свободное место под всегда видимую панель таблицы (Поиск / Развернуть)
         st.markdown(
             f'<div class="results-header">'
             f'<div class="results-count">{count_text}</div>'
-            f'<div class="legend-group">'
-            f'<span><span class="dot-red"></span>Осталось ≤ 6 мес.</span>'
-            f'<span><span class="dot-yellow"></span>Осталось ≤ 1 года</span>'
-            f'</div>'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -702,12 +728,25 @@ try:
             hide_index=True,
         )
 
-        if len(display_df) > 0:
-            st.download_button(
-                label="Скачать таблицу в Excel (.xlsx)",
-                data=xlsx_data,
-                file_name="gisp_search_results.xlsx",
-                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        # Симметричный нижний ряд: слева кнопка выгрузки Excel, справа — легенда сроков действия
+        b_left, b_right = st.columns([1.4, 2.6], vertical_alignment="center")
+        with b_left:
+            if len(display_df) > 0:
+                st.download_button(
+                    label="Скачать таблицу в Excel (.xlsx)",
+                    data=xlsx_data,
+                    file_name="gisp_search_results.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                )
+        with b_right:
+            st.markdown(
+                '<div class="legend-wrap">'
+                '<div class="legend-group">'
+                '<span><span class="dot-red"></span>Осталось ≤ 6 мес.</span>'
+                '<span><span class="dot-yellow"></span>Осталось ≤ 1 года</span>'
+                '</div>'
+                '</div>',
+                unsafe_allow_html=True,
             )
         
         status_box.empty()
