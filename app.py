@@ -50,7 +50,6 @@ LEGAL_FORMS = {
 st.markdown(
     """
     <style>
-    /* Спокойный фон с мягким световым ореолом (подсветкой) за главным блоком поиска */
     .stApp {
         background-color: #EEF3FA;
         background-image:
@@ -76,7 +75,6 @@ st.markdown(
         max-width: 1400px;
     }
 
-    /* Гармоничный, легкий заголовок */
     .gisp-title {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         font-size: 1.65rem;
@@ -92,7 +90,6 @@ st.markdown(
         color: #64748B;
     }
 
-    /* Второстепенные элементы: полупрозрачные капсулы */
     .gisp-status-bar {
         display: flex;
         flex-wrap: wrap;
@@ -129,7 +126,7 @@ st.markdown(
         background-color: #10B981;
     }
 
-    /* Верхние кнопки навигации и кнопка выгрузки Excel — полупрозрачное стекло */
+    /* Все стеклянные кнопки (верхние, кнопка Excel и нижние кнопки таблицы) */
     div[data-testid="stLinkButton"] a,
     div[data-testid="stPopover"] button,
     div[data-testid="stButton"] button,
@@ -166,6 +163,32 @@ st.markdown(
         transform: translateY(-1px);
         box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06) !important;
         border-color: #FFFFFF !important;
+    }
+
+    /* Нижняя панель [👁️] [🔍] [⛶] — ровные капсулы 40px без стрелочек и переносов */
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button svg,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button svg {
+        display: none !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button,
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button {
+        height: 40px !important;
+        min-height: 40px !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button p,
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button p,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button p,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button p {
+        font-size: 1.05rem !important;
+        line-height: 1 !important;
+        margin: 0 !important;
     }
 
     /* ГЛАВНЫЙ БЛОК С ПОИСКОМ */
@@ -273,67 +296,17 @@ st.markdown(
         line-height: 1.5;
     }
 
-    /* Таблица результатов: внешняя обёртка не обрезает прикреплённую снизу справа панель инструментов */
-    div[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]),
+    /* Таблица результатов: ровная скруглённая карточка, встроенная прыгающая панель отключена */
     div[data-testid="stDataFrame"] {
-        overflow: visible !important;
-        position: relative !important;
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-        margin-top: 0 !important;
-    }
-
-    div[data-testid="stDataFrame"] [data-testid="stDataFrameResizable"] {
         border-radius: 18px !important;
         overflow: hidden !important;
         border: 1px solid rgba(255, 255, 255, 0.92) !important;
         box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05) !important;
         background: rgba(255, 255, 255, 0.92) !important;
     }
-
-    /* В полноэкранном режиме убираем скругление и возвращаем панель в правый верхний угол экрана */
-    [data-testid="stFullScreenFrame"] [data-testid="stDataFrameResizable"] {
-        border-radius: 0 !important;
-    }
-    [data-testid="stFullScreenFrame"] [data-testid="stElementToolbar"] {
-        position: absolute !important;
-        inset: 10px 10px auto auto !important;
-        transform: none !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-    }
-
-    /* ЖЁСТКАЯ ФИКСАЦИЯ панели таблицы [Поиск / Развернуть] СНИЗУ СПРАВА (симметрично кнопке Excel), БЕЗ СКАЧКОВ */
-    div[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]):not(:has([data-testid="stFullScreenFrame"])) [data-testid="stElementToolbar"],
-    div[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]):not(:has([data-testid="stFullScreenFrame"])):hover [data-testid="stElementToolbar"],
-    div[data-testid="stDataFrame"]:hover [data-testid="stElementToolbar"] {
-        position: absolute !important;
-        inset: auto 0 -56px auto !important;
-        transform: none !important;
-        transition: none !important;
-        animation: none !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        pointer-events: auto !important;
-        height: 40px !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        background: rgba(255, 255, 255, 0.46) !important;
-        backdrop-filter: blur(14px) !important;
-        -webkit-backdrop-filter: blur(14px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.78) !important;
-        border-radius: 999px !important;
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
-        padding: 0 8px !important;
-        z-index: 20 !important;
-    }
-
-    /* На очень узких экранах телефонов делаем отступ, чтобы панель и кнопка Excel не столкнулись */
-    @media (max-width: 520px) {
-        div[data-testid="stDataFrame"] {
-            margin-bottom: 48px !important;
-        }
+    div[data-testid="stDataFrame"] [data-testid="stElementToolbar"],
+    div[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]) [data-testid="stElementToolbar"] {
+        display: none !important;
     }
 
     /* Верхний ряд над таблицей: слева счётчик, справа плашки сроков действия */
@@ -538,6 +511,17 @@ def find_col(df, prefix):
     cols = [col for col in df.columns if str(col).startswith(prefix)]
     return cols[0] if cols else None
 
+# Обработчики для нижних кнопок таблицы (срабатывают до отрисовки страницы)
+def reset_visible_cols(cols_list):
+    for c in cols_list:
+        st.session_state[f"vis_col_{c}"] = True
+
+def clear_inner_search():
+    st.session_state["inner_table_search"] = ""
+
+def toggle_expand():
+    st.session_state["table_expanded"] = not st.session_state.get("table_expanded", False)
+
 # ==============================================================================
 # 🔝 КОМПАКТНАЯ ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ
 # ==============================================================================
@@ -563,7 +547,7 @@ with h_help:
         st.divider()
         st.markdown("#### Советы по поиску")
         st.markdown(
-            "* **Поиск внутри таблицы и полный экран:** панель с лупой и стрелками находится прямо под таблицей справа.\n"
+            "* **Кнопки под таблицей справа:** `👁️` выбор столбцов, `🔍` поиск внутри выведенной таблицы, `⛶` развернуть таблицу на весь экран.\n"
             "* **Без окончаний:** вводите `простынь однораз` — поиск найдет все падежи и числа.\n"
             "* **Слова-исключения:** впишите ненужные слова через пробел (например `гель ложка`).\n"
             "* **Сокращения заводов:** можно искать по `ЕПЗ`, `ЗМТ`, `Здравмедтех`."
@@ -577,6 +561,9 @@ with h_help:
 with h_upd:
     if st.button("Обновить", width="stretch", help="Загрузить самую свежую базу с Google Диска"):
         st.cache_resource.clear()
+        st.session_state.pop("last_query_key", None)
+        st.session_state.pop("last_display_df", None)
+        st.session_state["table_expanded"] = False
         st.rerun()
 
 try:
@@ -623,104 +610,152 @@ try:
         with r2_c4:
             submitted = st.form_submit_button("Найти", type="primary", width="stretch")
 
-    if prod_query or exclude_query or comp_query or inn_query or reg_query or okpd_gost_query:
-        status_box = st.empty()
-        status_box.info("Идет поиск по базе ГИСП, пожалуйста подождите...")
+    has_query = bool(prod_query or exclude_query or comp_query or inn_query or reg_query or okpd_gost_query)
 
-        filtered_df = df
+    if has_query:
+        is_expanded = st.session_state.get("table_expanded", False)
+        if is_expanded:
+            st.markdown(
+                """
+                <style>
+                div[data-testid="stForm"], .gisp-status-bar { display: none !important; }
+                .block-container { max-width: 98vw !important; padding-top: 1rem !important; padding-bottom: 1.5rem !important; }
+                </style>
+                """,
+                unsafe_allow_html=True,
+            )
 
-        if prod_query and prod_col:
-            pos_words = [w for w in prod_query.split() if w.strip() and not w.startswith('-')]
-            neg_words = [w[1:] for w in prod_query.split() if w.startswith('-') and len(w) > 1]
-            for w in pos_words:
-                pat = get_stem_pattern(w)
-                filtered_df = filtered_df[filtered_df[prod_col].str.contains(pat, case=False, na=False)]
-            for nw in neg_words:
-                neg_pat = get_stem_pattern(nw)
-                filtered_df = filtered_df[~filtered_df[prod_col].str.contains(neg_pat, case=False, na=False)]
+        current_query_key = (prod_query, exclude_query, comp_query, inn_query, reg_query, okpd_gost_query)
 
-        if exclude_query and prod_col:
-            excl_words = [w.strip().lstrip('-') for w in re.split(r'[\s,]+', exclude_query) if w.strip().lstrip('-')]
-            for ew in excl_words:
-                neg_pat = get_stem_pattern(ew)
-                filtered_df = filtered_df[~filtered_df[prod_col].str.contains(neg_pat, case=False, na=False)]
+        # Главный поиск по 500 тыс. строк выполняем только при изменении запроса (или новом заходе)
+        if current_query_key != st.session_state.get("last_query_key"):
+            status_box = st.empty()
+            status_box.info("Идет поиск по базе ГИСП, пожалуйста подождите...")
 
-        if comp_query and comp_col:
-            q_clean = comp_query.lower().strip()
-            if q_clean in COMPANY_ALIASES:
-                filtered_df = filtered_df[filtered_df[comp_col].str.contains(COMPANY_ALIASES[q_clean], case=False, na=False)]
-            else:
-                words = [w.strip().strip('"\'«»') for w in comp_query.split() if w.strip()]
-                for w in words:
-                    if w.startswith('-') and len(w) > 1:
-                        neg_pat = get_stem_pattern(w[1:])
-                        filtered_df = filtered_df[~filtered_df[comp_col].str.contains(neg_pat, case=False, na=False)]
-                    else:
-                        w_low = w.lower()
-                        pat = COMPANY_ALIASES[w_low] if w_low in COMPANY_ALIASES else get_stem_pattern(w)
-                        filtered_df = filtered_df[filtered_df[comp_col].str.contains(pat, case=False, na=False)]
+            filtered_df = df
 
-        if inn_query and inn_col:
-            filtered_df = filtered_df[filtered_df[inn_col].str.contains(re.escape(inn_query.strip()), case=False, na=False)]
+            if prod_query and prod_col:
+                pos_words = [w for w in prod_query.split() if w.strip() and not w.startswith('-')]
+                neg_words = [w[1:] for w in prod_query.split() if w.startswith('-') and len(w) > 1]
+                for w in pos_words:
+                    pat = get_stem_pattern(w)
+                    filtered_df = filtered_df[filtered_df[prod_col].str.contains(pat, case=False, na=False)]
+                for nw in neg_words:
+                    neg_pat = get_stem_pattern(nw)
+                    filtered_df = filtered_df[~filtered_df[prod_col].str.contains(neg_pat, case=False, na=False)]
 
-        if reg_query and reg_col:
-            q = re.escape(reg_query.strip())
-            if old_reg_col:
-                mask = (
-                    filtered_df[reg_col].str.contains(q, case=False, na=False) | 
-                    filtered_df[old_reg_col].str.contains(q, case=False, na=False)
-                )
-                filtered_df = filtered_df[mask]
-            else:
-                filtered_df = filtered_df[filtered_df[reg_col].str.contains(q, case=False, na=False)]
+            if exclude_query and prod_col:
+                excl_words = [w.strip().lstrip('-') for w in re.split(r'[\s,]+', exclude_query) if w.strip().lstrip('-')]
+                for ew in excl_words:
+                    neg_pat = get_stem_pattern(ew)
+                    filtered_df = filtered_df[~filtered_df[prod_col].str.contains(neg_pat, case=False, na=False)]
 
-        if okpd_gost_query:
-            for w in okpd_gost_query.split():
-                q_part = re.escape(w.strip())
-                if not q_part:
+            if comp_query and comp_col:
+                q_clean = comp_query.lower().strip()
+                if q_clean in COMPANY_ALIASES:
+                    filtered_df = filtered_df[filtered_df[comp_col].str.contains(COMPANY_ALIASES[q_clean], case=False, na=False)]
+                else:
+                    words = [w.strip().strip('"\'«»') for w in comp_query.split() if w.strip()]
+                    for w in words:
+                        if w.startswith('-') and len(w) > 1:
+                            neg_pat = get_stem_pattern(w[1:])
+                            filtered_df = filtered_df[~filtered_df[comp_col].str.contains(neg_pat, case=False, na=False)]
+                        else:
+                            w_low = w.lower()
+                            pat = COMPANY_ALIASES[w_low] if w_low in COMPANY_ALIASES else get_stem_pattern(w)
+                            filtered_df = filtered_df[filtered_df[comp_col].str.contains(pat, case=False, na=False)]
+
+            if inn_query and inn_col:
+                filtered_df = filtered_df[filtered_df[inn_col].str.contains(re.escape(inn_query.strip()), case=False, na=False)]
+
+            if reg_query and reg_col:
+                q = re.escape(reg_query.strip())
+                if old_reg_col:
+                    mask = (
+                        filtered_df[reg_col].str.contains(q, case=False, na=False) | 
+                        filtered_df[old_reg_col].str.contains(q, case=False, na=False)
+                    )
+                    filtered_df = filtered_df[mask]
+                else:
+                    filtered_df = filtered_df[filtered_df[reg_col].str.contains(q, case=False, na=False)]
+
+            if okpd_gost_query:
+                for w in okpd_gost_query.split():
+                    q_part = re.escape(w.strip())
+                    if not q_part:
+                        continue
+                    mask = pd.Series(False, index=filtered_df.index)
+                    for col_candidate in [okpd_col, gost_col, tnved_col, prod_col]:
+                        if col_candidate and col_candidate in filtered_df.columns:
+                            mask = mask | filtered_df[col_candidate].astype(str).str.contains(q_part, case=False, na=False)
+                    filtered_df = filtered_df[mask]
+
+            total_found = len(filtered_df)
+            display_df = (filtered_df.head(500) if total_found > 500 else filtered_df).copy()
+
+            for c in display_df.select_dtypes(include=['category']).columns:
+                display_df[c] = display_df[c].astype(object)
+                
+            if exp_col and exp_col in display_df.columns:
+                display_df[exp_col] = display_df[exp_col].str.replace(" 00:00:00", "", regex=False)
+
+            priority_cols = [c for c in [prod_col, reg_col, comp_col, inn_col, exp_col, okpd_col, tnved_col, gost_col, ogrn_col] if c and c in display_df.columns]
+            other_cols = [c for c in display_df.columns if c not in priority_cols]
+            display_df = display_df[priority_cols + other_cols]
+
+            st.session_state["last_query_key"] = current_query_key
+            st.session_state["last_total_found"] = total_found
+            st.session_state["last_display_df"] = display_df
+            st.session_state["inner_table_search"] = ""
+            status_box.empty()
+        else:
+            total_found = st.session_state["last_total_found"]
+            display_df = st.session_state["last_display_df"]
+
+        # 1. Мгновенный поиск только внутри уже выведенной таблицы (кнопка 🔍)
+        work_df = display_df
+        inner_query = st.session_state.get("inner_table_search", "").strip()
+        if inner_query and len(work_df) > 0:
+            for w in inner_query.split():
+                if not w.strip():
                     continue
-                mask = pd.Series(False, index=filtered_df.index)
-                for col_candidate in [okpd_col, gost_col, tnved_col, prod_col]:
-                    if col_candidate and col_candidate in filtered_df.columns:
-                        mask = mask | filtered_df[col_candidate].astype(str).str.contains(q_part, case=False, na=False)
-                filtered_df = filtered_df[mask]
+                pat = get_stem_pattern(w)
+                row_match = pd.Series(False, index=work_df.index)
+                for c in work_df.columns:
+                    row_match = row_match | work_df[c].astype(str).str.contains(pat, case=False, na=False)
+                work_df = work_df[row_match]
 
-        total_found = len(filtered_df)
-        display_df = (filtered_df.head(500) if total_found > 500 else filtered_df).copy()
+        # Заранее считаем сроки действия, чтобы подсветка строк сохранялась даже если скрыть столбец "Срок действия"
+        exp_series = work_df[exp_col] if (exp_col and exp_col in work_df.columns) else None
 
-        for c in display_df.select_dtypes(include=['category']).columns:
-            display_df[c] = display_df[c].astype(object)
-            
-        if exp_col and exp_col in display_df.columns:
-            display_df[exp_col] = display_df[exp_col].str.replace(" 00:00:00", "", regex=False)
-
-        priority_cols = [c for c in [prod_col, reg_col, comp_col, inn_col, exp_col, okpd_col, tnved_col, gost_col, ogrn_col] if c and c in display_df.columns]
-        other_cols = [c for c in display_df.columns if c not in priority_cols]
-        display_df = display_df[priority_cols + other_cols]
-
-        xlsx_data = df_to_xlsx_bytes(display_df)
+        # 2. Фильтр видимых столбцов (кнопка 👁️)
+        all_cols = list(work_df.columns)
+        visible_cols = [c for c in all_cols if st.session_state.get(f"vis_col_{c}", True)]
+        if not visible_cols:
+            visible_cols = all_cols[:1]
+        view_df = work_df[visible_cols]
 
         col_config = {}
-        for col in display_df.columns:
+        for col in view_df.columns:
             if col == prod_col:
-                col_config[col] = st.column_config.TextColumn(col, width=750)
+                col_config[col] = st.column_config.TextColumn(col, width=950 if is_expanded else 750)
             elif col == comp_col:
                 col_config[col] = st.column_config.TextColumn(col, width=250)
             elif col in [reg_col, inn_col, exp_col, okpd_col, tnved_col, ogrn_col]:
                 col_config[col] = st.column_config.TextColumn(col, width=115)
             else:
                 is_empty_or_false = (
-                    display_df[col].isna() | 
-                    display_df[col].astype(str).str.strip().isin(['nan', 'None', '', 'FALSE', 'False', 'Нет'])
+                    view_df[col].isna() | 
+                    view_df[col].astype(str).str.strip().isin(['nan', 'None', '', 'FALSE', 'False', 'Нет'])
                 )
-                if is_empty_or_false.mean() > 0.7:
+                if len(view_df) > 0 and is_empty_or_false.mean() > 0.7:
                     col_config[col] = st.column_config.Column(col, width="small")
 
         def highlight_expiring(df_to_style):
             styles = pd.DataFrame("", index=df_to_style.index, columns=df_to_style.columns)
-            if exp_col and exp_col in df_to_style.columns:
+            if exp_series is not None and len(df_to_style) > 0:
                 today = pd.Timestamp.now().normalize()
-                exp_dates = pd.to_datetime(df_to_style[exp_col], errors='coerce')
+                exp_dates = pd.to_datetime(exp_series.loc[df_to_style.index], errors='coerce')
                 days_left = (exp_dates - today).dt.days
                 
                 yellow_mask = (days_left > 183) & (days_left <= 365)
@@ -730,14 +765,15 @@ try:
                 styles.loc[red_mask, :] = "background-color: #FEE2E2; color: #1E293B;"
             return styles
 
-        styled_df = display_df.style.apply(highlight_expiring, axis=None)
+        styled_df = view_df.style.apply(highlight_expiring, axis=None)
 
-        count_text = (
-            f"Найдено записей: {total_found} (показаны первые 500 — уточните запрос)"
-            if total_found > 500
-            else f"Найдено записей: {total_found}"
-        )
-        # Верхний ряд: слева счётчик, справа — цветная легенда
+        if inner_query:
+            count_text = f"Найдено записей: {total_found} · в таблице отфильтровано: {len(view_df)}"
+        elif total_found > 500:
+            count_text = f"Найдено записей: {total_found} (показаны первые 500 — уточните запрос)"
+        else:
+            count_text = f"Найдено записей: {total_found}"
+
         st.markdown(
             f'<div class="results-header">'
             f'<div class="results-count">{count_text}</div>'
@@ -749,26 +785,56 @@ try:
             unsafe_allow_html=True,
         )
 
-        st.dataframe(
-            styled_df,
-            width="stretch",
-            column_config=col_config,
-            hide_index=True,
-        )
+        df_kwargs = dict(width="stretch", column_config=col_config, hide_index=True)
+        if is_expanded:
+            df_kwargs["height"] = 600
+        st.dataframe(styled_df, **df_kwargs)
 
-        # Нижний ряд: слева кнопка Excel, а справа на этом же уровне — зафиксированная панель [Поиск / Развернуть]
-        if len(display_df) > 0:
-            st.download_button(
-                label="Скачать таблицу в Excel (.xlsx)",
-                data=xlsx_data,
-                file_name="gisp_search_results.xlsx",
-                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        # Симметричный нижний ряд: слева кнопка Excel, справа — постоянные стеклянные [👁️] [🔍] [⛶]
+        b_left, b_spacer, b_eye, b_find, b_expand = st.columns(
+            [2.4, 5.2, 0.56, 0.56, 0.56],
+            gap="small",
+            vertical_alignment="center",
+        )
+        with b_left:
+            if len(view_df) > 0:
+                xlsx_data = df_to_xlsx_bytes(view_df)
+                st.download_button(
+                    label="Скачать таблицу в Excel (.xlsx)",
+                    data=xlsx_data,
+                    file_name="gisp_search_results.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                )
+            else:
+                st.markdown('<span class="bottom-bar-marker"></span>', unsafe_allow_html=True)
+
+        with b_eye:
+            with st.popover("👁️", help="Выбрать видимые столбцы", width="stretch"):
+                st.markdown("**Отображаемые столбцы**")
+                st.button("Показать все", on_click=reset_visible_cols, args=(all_cols,), width="stretch")
+                with st.container(height=260):
+                    for c in all_cols:
+                        st.checkbox(c, value=True, key=f"vis_col_{c}")
+
+        with b_find:
+            with st.popover("🔍", help="Поиск внутри выведенной таблицы", width="stretch"):
+                st.text_input(
+                    "Поиск только в этой таблице",
+                    placeholder="Уточните слово, цифру или ТУ...",
+                    key="inner_table_search",
+                )
+                if st.session_state.get("inner_table_search"):
+                    st.button("Сбросить фильтр", on_click=clear_inner_search, width="stretch")
+
+        with b_expand:
+            st.button(
+                "⤡" if is_expanded else "⛶",
+                help="Свернуть таблицу обратно к поиску" if is_expanded else "Развернуть таблицу на весь экран",
+                on_click=toggle_expand,
+                width="stretch",
             )
-        else:
-            st.markdown('<div style="height: 46px;"></div>', unsafe_allow_html=True)
-        
-        status_box.empty()
     else:
+        st.session_state["table_expanded"] = False
         t1, t2, t3 = st.columns(3, gap="medium")
         with t1:
             st.markdown(
