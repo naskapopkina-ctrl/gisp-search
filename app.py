@@ -126,7 +126,7 @@ st.markdown(
         background-color: #10B981;
     }
 
-    /* Все стеклянные кнопки (верхние, кнопка Excel и нижние кнопки таблицы) */
+    /* Все стеклянные кнопки */
     div[data-testid="stLinkButton"] a,
     div[data-testid="stPopover"] button,
     div[data-testid="stButton"] button,
@@ -165,9 +165,11 @@ st.markdown(
         border-color: #FFFFFF !important;
     }
 
-    /* Нижняя панель [👁️] [🔍] [⛶] — ровные капсулы 40px без стрелочек и переносов */
+    /* Вспомогательные кнопки под таблицей справа: тихие, монохромные, без стрелочек ⌄ */
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button svg,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button svg {
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button [data-testid="stIconMaterial"]:not([data-testid="stMarkdownContainer"] *),
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button svg,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button [data-testid="stIconMaterial"]:not([data-testid="stMarkdownContainer"] *) {
         display: none !important;
     }
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button,
@@ -176,19 +178,42 @@ st.markdown(
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button {
         height: 40px !important;
         min-height: 40px !important;
+        min-width: 0 !important;
         padding: 0 !important;
+        background: rgba(255, 255, 255, 0.34) !important;
+        border: 1px solid rgba(255, 255, 255, 0.65) !important;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02) !important;
+        color: #64748B !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        white-space: nowrap !important;
     }
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button p,
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button p,
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button [data-testid="stIconMaterial"],
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button p,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button p {
-        font-size: 1.05rem !important;
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button p,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button [data-testid="stIconMaterial"] {
+        color: #64748B !important;
+        font-size: 1.12rem !important;
         line-height: 1 !important;
         margin: 0 !important;
+        transition: color 0.2s ease !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button:hover,
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button:hover,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button:hover,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button:hover {
+        background: rgba(255, 255, 255, 0.78) !important;
+        border-color: rgba(255, 255, 255, 0.95) !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button:hover [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button:hover [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button:hover [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button:hover [data-testid="stIconMaterial"] {
+        color: #1E293B !important;
     }
 
     /* ГЛАВНЫЙ БЛОК С ПОИСКОМ */
@@ -309,7 +334,7 @@ st.markdown(
         display: none !important;
     }
 
-    /* Верхний ряд над таблицей: слева счётчик, справа плашки сроков действия */
+    /* Верхний ряд над таблицей */
     .results-header {
         display: flex;
         flex-wrap: wrap;
@@ -511,7 +536,6 @@ def find_col(df, prefix):
     cols = [col for col in df.columns if str(col).startswith(prefix)]
     return cols[0] if cols else None
 
-# Обработчики для нижних кнопок таблицы (срабатывают до отрисовки страницы)
 def reset_visible_cols(cols_list):
     for c in cols_list:
         st.session_state[f"vis_col_{c}"] = True
@@ -547,7 +571,7 @@ with h_help:
         st.divider()
         st.markdown("#### Советы по поиску")
         st.markdown(
-            "* **Кнопки под таблицей справа:** `👁️` выбор столбцов, `🔍` поиск внутри выведенной таблицы, `⛶` развернуть таблицу на весь экран.\n"
+            "* **Кнопки под таблицей справа:** выбор столбцов, поиск внутри выведенной таблицы и разворот на весь экран.\n"
             "* **Без окончаний:** вводите `простынь однораз` — поиск найдет все падежи и числа.\n"
             "* **Слова-исключения:** впишите ненужные слова через пробел (например `гель ложка`).\n"
             "* **Сокращения заводов:** можно искать по `ЕПЗ`, `ЗМТ`, `Здравмедтех`."
@@ -627,7 +651,6 @@ try:
 
         current_query_key = (prod_query, exclude_query, comp_query, inn_query, reg_query, okpd_gost_query)
 
-        # Главный поиск по 500 тыс. строк выполняем только при изменении запроса (или новом заходе)
         if current_query_key != st.session_state.get("last_query_key"):
             status_box = st.empty()
             status_box.info("Идет поиск по базе ГИСП, пожалуйста подождите...")
@@ -712,7 +735,7 @@ try:
             total_found = st.session_state["last_total_found"]
             display_df = st.session_state["last_display_df"]
 
-        # 1. Мгновенный поиск только внутри уже выведенной таблицы (кнопка 🔍)
+        # 1. Мгновенный поиск только внутри уже выведенной таблицы
         work_df = display_df
         inner_query = st.session_state.get("inner_table_search", "").strip()
         if inner_query and len(work_df) > 0:
@@ -725,10 +748,9 @@ try:
                     row_match = row_match | work_df[c].astype(str).str.contains(pat, case=False, na=False)
                 work_df = work_df[row_match]
 
-        # Заранее считаем сроки действия, чтобы подсветка строк сохранялась даже если скрыть столбец "Срок действия"
         exp_series = work_df[exp_col] if (exp_col and exp_col in work_df.columns) else None
 
-        # 2. Фильтр видимых столбцов (кнопка 👁️)
+        # 2. Фильтр видимых столбцов
         all_cols = list(work_df.columns)
         visible_cols = [c for c in all_cols if st.session_state.get(f"vis_col_{c}", True)]
         if not visible_cols:
@@ -790,9 +812,9 @@ try:
             df_kwargs["height"] = 600
         st.dataframe(styled_df, **df_kwargs)
 
-        # Симметричный нижний ряд: слева кнопка Excel, справа — постоянные стеклянные [👁️] [🔍] [⛶]
+        # Симметричный нижний ряд: слева кнопка Excel, справа — тихие монохромные иконки
         b_left, b_spacer, b_eye, b_find, b_expand = st.columns(
-            [2.4, 5.2, 0.56, 0.56, 0.56],
+            [2.4, 5.5, 0.44, 0.44, 0.44],
             gap="small",
             vertical_alignment="center",
         )
@@ -809,7 +831,7 @@ try:
                 st.markdown('<span class="bottom-bar-marker"></span>', unsafe_allow_html=True)
 
         with b_eye:
-            with st.popover("👁️", help="Выбрать видимые столбцы", width="stretch"):
+            with st.popover(":material/visibility:", help="Выбрать видимые столбцы", width="stretch"):
                 st.markdown("**Отображаемые столбцы**")
                 st.button("Показать все", on_click=reset_visible_cols, args=(all_cols,), width="stretch")
                 with st.container(height=260):
@@ -817,7 +839,7 @@ try:
                         st.checkbox(c, value=True, key=f"vis_col_{c}")
 
         with b_find:
-            with st.popover("🔍", help="Поиск внутри выведенной таблицы", width="stretch"):
+            with st.popover(":material/search:", help="Поиск внутри выведенной таблицы", width="stretch"):
                 st.text_input(
                     "Поиск только в этой таблице",
                     placeholder="Уточните слово, цифру или ТУ...",
@@ -828,7 +850,7 @@ try:
 
         with b_expand:
             st.button(
-                "⤡" if is_expanded else "⛶",
+                ":material/close_fullscreen:" if is_expanded else ":material/open_in_full:",
                 help="Свернуть таблицу обратно к поиску" if is_expanded else "Развернуть таблицу на весь экран",
                 on_click=toggle_expand,
                 width="stretch",
