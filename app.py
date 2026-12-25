@@ -165,54 +165,83 @@ st.markdown(
         border-color: #FFFFFF !important;
     }
 
-    /* Вспомогательные кнопки под таблицей справа: тихие, монохромные, без стрелочек ⌄ */
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button svg,
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button [data-testid="stIconMaterial"]:not([data-testid="stMarkdownContainer"] *),
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button svg,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button [data-testid="stIconMaterial"]:not([data-testid="stMarkdownContainer"] *) {
+    /* Нижний ряд: 3 круглые кнопки справа ровно 40x40px, в стиле кнопки "Скачать таблицу..." */
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) > div[data-testid="stColumn"]:nth-child(n+3),
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) > div[data-testid="stColumn"]:nth-child(n+3) {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+    }
+
+    /* Убираем скрытую обёртку стрелочки у st.popover, из-за которой иконки съезжали влево */
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button > :not([data-testid="stMarkdownContainer"]):not(:has([data-testid="stMarkdownContainer"])),
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button > :not([data-testid="stMarkdownContainer"]):not(:has([data-testid="stMarkdownContainer"])) {
         display: none !important;
     }
+
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button,
     div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button,
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button,
     div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button {
+        width: 40px !important;
+        min-width: 40px !important;
+        max-width: 40px !important;
         height: 40px !important;
         min-height: 40px !important;
-        min-width: 0 !important;
         padding: 0 !important;
-        background: rgba(255, 255, 255, 0.34) !important;
-        border: 1px solid rgba(255, 255, 255, 0.65) !important;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02) !important;
-        color: #64748B !important;
+        gap: 0 !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
+        background: rgba(255, 255, 255, 0.46) !important;
+        border: 1px solid rgba(255, 255, 255, 0.78) !important;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
     }
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button p,
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button p,
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button p,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button p,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button [data-testid="stIconMaterial"] {
-        color: #64748B !important;
-        font-size: 1.12rem !important;
+
+    /* Сбрасываем любые отступы внутри кнопки, чтобы символ стоял строго по центру */
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button > *,
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button > *,
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] [data-testid="stMarkdownContainer"],
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] [data-testid="stMarkdownContainer"],
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] [data-testid="stMarkdownContainer"] p,
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] [data-testid="stMarkdownContainer"] p,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button > *,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button > *,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] [data-testid="stMarkdownContainer"],
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] [data-testid="stMarkdownContainer"],
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] [data-testid="stMarkdownContainer"] p,
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] [data-testid="stMarkdownContainer"] p {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
         line-height: 1 !important;
+    }
+
+    /* Небольшой, аккуратный и спокойный значок (16px) под стать тексту кнопки Excel */
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] button [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] button [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] button [data-testid="stIconMaterial"] {
+        font-size: 16px !important;
+        width: 16px !important;
+        height: 16px !important;
+        line-height: 16px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #475569 !important;
         margin: 0 !important;
         transition: color 0.2s ease !important;
     }
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button:hover,
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button:hover,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button:hover,
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button:hover {
-        background: rgba(255, 255, 255, 0.78) !important;
-        border-color: rgba(255, 255, 255, 0.95) !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stPopover"] button:hover [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) div[data-testid="stButton"] button:hover [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stPopover"] button:hover [data-testid="stIconMaterial"],
-    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) div[data-testid="stButton"] button:hover [data-testid="stIconMaterial"] {
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stPopover"] button:hover [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(div[data-testid="stDownloadButton"]) [data-testid="stButton"] button:hover [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stPopover"] button:hover [data-testid="stIconMaterial"],
+    div[data-testid="stHorizontalBlock"]:has(.bottom-bar-marker) [data-testid="stButton"] button:hover [data-testid="stIconMaterial"] {
         color: #1E293B !important;
     }
 
@@ -321,7 +350,7 @@ st.markdown(
         line-height: 1.5;
     }
 
-    /* Таблица результатов: ровная скруглённая карточка, встроенная прыгающая панель отключена */
+    /* Таблица результатов */
     div[data-testid="stDataFrame"] {
         border-radius: 18px !important;
         overflow: hidden !important;
@@ -812,9 +841,9 @@ try:
             df_kwargs["height"] = 600
         st.dataframe(styled_df, **df_kwargs)
 
-        # Симметричный нижний ряд: слева кнопка Excel, справа — тихие монохромные иконки
+        # Симметричный нижний ряд: слева кнопка Excel, справа — три круглые кнопки 40x40px
         b_left, b_spacer, b_eye, b_find, b_expand = st.columns(
-            [2.4, 5.5, 0.44, 0.44, 0.44],
+            [2.4, 6.0, 0.34, 0.34, 0.34],
             gap="small",
             vertical_alignment="center",
         )
@@ -831,7 +860,7 @@ try:
                 st.markdown('<span class="bottom-bar-marker"></span>', unsafe_allow_html=True)
 
         with b_eye:
-            with st.popover(":material/visibility:", help="Выбрать видимые столбцы", width="stretch"):
+            with st.popover(":material/visibility:", help="Выбрать видимые столбцы"):
                 st.markdown("**Отображаемые столбцы**")
                 st.button("Показать все", on_click=reset_visible_cols, args=(all_cols,), width="stretch")
                 with st.container(height=260):
@@ -839,7 +868,7 @@ try:
                         st.checkbox(c, value=True, key=f"vis_col_{c}")
 
         with b_find:
-            with st.popover(":material/search:", help="Поиск внутри выведенной таблицы", width="stretch"):
+            with st.popover(":material/search:", help="Поиск внутри выведенной таблицы"):
                 st.text_input(
                     "Поиск только в этой таблице",
                     placeholder="Уточните слово, цифру или ТУ...",
@@ -853,7 +882,6 @@ try:
                 ":material/close_fullscreen:" if is_expanded else ":material/open_in_full:",
                 help="Свернуть таблицу обратно к поиску" if is_expanded else "Развернуть таблицу на весь экран",
                 on_click=toggle_expand,
-                width="stretch",
             )
     else:
         st.session_state["table_expanded"] = False
